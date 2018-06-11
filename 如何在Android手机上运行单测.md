@@ -8,7 +8,8 @@ sh build.sh android googlenet
  
 2. 到scripts目录下，执行run_on_android.sh，将模型文件及运行单测所需要的二进制文件和paddle-mobile动态库push到手机中，可执行文件在data/local/tmp/bin目录下  
 ```
-sh scripts/run_on_android.sh  
+cd scripts
+sh run_on_android.sh  
 ```
     
 出现:  
@@ -23,3 +24,5 @@ which to test :
 which to test : test-yolo
 
 3.显示返回结果
+
+注意:如果需要删除可进入adb shell 手动删除/data/local/tmp下所有文件夹，重新run_on_android.sh

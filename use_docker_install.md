@@ -85,4 +85,4 @@ docker run -it --name paddlelite_docker -v $PWD/paddlelite:/paddlelite paddle_mo
   docker rm name_of_container
   ```
 
-  删除已经停止的的Docker容器
+  删除已经停止的Docker容器

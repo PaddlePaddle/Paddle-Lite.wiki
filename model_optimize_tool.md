@@ -1,11 +1,13 @@
+# 模型优化方法
+
 Lite架构在预测过程中表现出来的高性能得益于其丰富的优化组件，其中包括量化、子图融合、混合调度、Kernel优选等等策略。为了使优化过程更加方便易用，我们提供了**Model Optimize Tool**来自动完成优化步骤，输出一个轻量的、最优的可执行模型。具体使用方法介绍如下：
 
-# 编译:
+## 编译:
 
 1. 参照 [编译安装](/use_docker_install.md) 中的cmake命令构建目标。
 2. 执行`make model_optimize_tool -j4`编译model_optimize_tool
 
-# 使用方法：
+## 使用方法：
 
 ```shell
 ./model_optimize_tool \

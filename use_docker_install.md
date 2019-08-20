@@ -13,13 +13,13 @@ Lite提供Dockerfiles用于编译Docker镜像，使用该镜像可以方便编�
     ```
     git clone <paddlelite_repo>.git
     ```
-    clone完毕后，在base_path目录下可以看到paddlelite。
+    clone完毕后，在base_path目录下可以看到Paddle-Lite。
 
 - 编译Docker镜像
     在base_path目录，执行如下代码编译Docker镜像：
     
     ```
-    cd paddlelite/lite/tools
+    cd Paddle-Lite/lite/tools
     mkdir mobile_image
     cp Dockerfile.mobile mobile_image/Dockerfile
     cd mobile_image
@@ -32,12 +32,12 @@ Lite提供Dockerfiles用于编译Docker镜像，使用该镜像可以方便编�
 在base_path目录，执行如下代码创建Docker容器
 
 ```
-docker run -it --name paddlelite_docker -v $PWD/paddlelite:/paddlelite paddle_mobile_lite /bin/bash
+docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite paddle_mobile_lite /bin/bash
 ```
-我们将容器命名为paddlelite_docker，将当前目录下的paddlelite挂在到容器的/paddlelite目录，执行上述命令自动进入容器中。
+我们将容器命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，执行上述命令自动进入容器中。
 
 ## 编译Lite
-在Docker容器中，```cd /paddlelite```进去lite目录，使用build.sh脚本编译
+在Docker容器中，```cd /Paddle-Lite```进入Paddle-Lite目录，使用build.sh脚本编译
 
 - 编译tiny publish so lib
     ```bash

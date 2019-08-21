@@ -37,4 +37,4 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 
 ## paddle-mobile
 
-- [原有 paddle-mobile 文档](./mobile)
+- [paddle-mobile 编译](./mobile)

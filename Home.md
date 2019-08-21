@@ -14,7 +14,7 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 - [使用流程](./tutorial)
 - [新人使用指南](./usage_for_beginner)
 - [完整示例](./demos)
-- [模型优化方法](./model_optimize_tool)
+- [模型转化方法](./model_optimize_tool)
 
 ## Benchmark
 - [最新性能](./benchmark)

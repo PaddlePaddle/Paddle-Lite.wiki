@@ -39,8 +39,8 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite paddle_
 
 注意：下次进入容器可以直接运行如下命令
 ```
-$ docker start paddlelite_docker
-$ docker attach paddlelite_docker
+docker start paddlelite_docker
+docker attach paddlelite_docker
 ```
 
 ## 编译Lite

@@ -10,12 +10,14 @@ Lite框架拥有强大的加速、优化策略及实现，其中包含诸如量�
 
 使用Model Optimize Tool，您只需执行以下代码：
 - Android设备
-```shell
 将手机通过USB连接到PC机，在PC机的shell中执行如下命令（不是在docker里面）：
+```shell
 $ cd <PaddleLite_root_dir>
 $ adb push ./build.lite.android.armv8.gcc/lite/api/model_optimize_tool /data/local/tmp
 $ adb shell
+```
 进入手机shell后，执行如下命令：
+```
 $ cd /data/local/tmp
 $ ./model_optimize_tool \
     --model_dir=<you_model_dir> \
@@ -25,8 +27,8 @@ $ ./model_optimize_tool \
     --int8_mode=(ture|false)
 ```
 - ARM Linux设备
-```
 将build.lite.android.armv8.gcc/lite/api目录下的model_optimize_tool拷贝至ARM Linux设备的/home/<user>/目录下（例如采用scp方式），然后在ARM Linux设备的/home/<user>/目录下直接执行如下命令：
+```
 $ ./model_optimize_tool \
     --model_dir=<you_model_dir> \
     --optimize_out_type=(protobuf|naive_buffer) \

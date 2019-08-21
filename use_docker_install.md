@@ -29,12 +29,19 @@ Lite提供Dockerfiles用于编译Docker镜像，使用该镜像可以方便编�
 
 ## 创建Docker容器
 
-在base_path目录，执行如下代码创建Docker容器
+在base_path目录，执行如下代码创建Docker容器并进入容器
 
 ```
 docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite paddle_mobile_lite /bin/bash
 ```
 我们将容器命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，执行上述命令自动进入容器中。
+
+
+注意：下次进入容器可以直接运行如下命令
+```
+$ docker start paddlelite_docker
+$ docker attach paddlelite_docker
+```
 
 ## 编译Lite
 在Docker容器中，```cd /Paddle-Lite```进入Paddle-Lite目录，使用build.sh脚本编译

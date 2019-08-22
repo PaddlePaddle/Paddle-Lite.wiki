@@ -68,7 +68,7 @@ docker attach paddlelite_docker
   - `--arm_os` ：选择安装平台，可选```android```
   - `--arm_abi` ：选择编译的arm版本，可选```armv8```、```armv7```
   - `--arm_lang` ：选择编译器，可选```gcc```、```clang```，建议使用```gcc```
-  - `--android_stl` ：可选```c++_static```
+  - `--android_stl` ：可选```c++_static```(静态链接STL）, `c++_shared`(动态链接STL)
   - target：可选```tiny_publish```(压缩库)、```full_publish```(非压缩库)、```test```(单元测试)
 
 ## 补充说明

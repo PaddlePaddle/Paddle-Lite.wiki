@@ -1,5 +1,5 @@
 # 新人指南
-首先请参考[安装说明]()，确保PaddleMobile可以正确运行。下面以MobileNetV1为例，详细说明使用方法。
+首先请参考[安装说明](use_docker_install)，确保PaddleMobile可以正确运行。下面以MobileNetV1为例，详细说明使用方法。
 
 ## 准备模型
 PaddleMobile直接支持PaddlePaddle的预训练模型，因此使用的MobileNetV1模型由以下三种方式得到：

@@ -63,7 +63,7 @@ docker attach paddlelite_docker
     ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
     ```
 
-- 编译脚本./lite/tools/build.sh参数说明
+- 编译脚本 `./lite/tools/build.sh` 参数说明
 
   - `--arm_os` ：选择安装平台，可选```android```
   - `--arm_abi` ：选择编译的arm版本，可选```armv8```、```armv7```

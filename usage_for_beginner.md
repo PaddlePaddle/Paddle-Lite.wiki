@@ -1,48 +1,58 @@
 # 新人指南
-首先请参考[安装说明]()，确保PaddleMobile可以正确运行。下面以MobileNetV1为例，详细说明使用方法。
+请参考[源码编译](./use_docker_install.md)确保Lite可以正确编译，下面以MobileNetV1为例，详细说明使用方法。
 
 ## 准备模型
-PaddleMobile直接支持PaddlePaddle的预训练模型，因此使用的MobileNetV1模型由以下三种方式得到：
-- 从PaddlePaddle模型库中下载[MobileNetV1模型](https://github.com/PaddlePaddle/models/blob/develop/PaddleCV/image_classification/README_cn.md)
+Lite支持PaddlePaddle训练好的模型，MobileNetV1模型由以下三种方式得到：
+- 直接下载训练好的[MobileNetV1模型](https://paddle-inference-dist.bj.bcebos.com/mobilenet_v1.tar.gz)
 - 使用[PaddlePaddle](https://paddlepaddle.org.cn/)构建MobileNetV1网络并训练
-- 使用[X2Paddle](https://github.com/PaddlePaddle/X2Paddle)对caffe或者tensorflow的MobileNetV1模型进行转换得到
+- 使用[X2Paddle](./x2paddle.md)对caffe或者tensorflow的MobileNetV1模型进行转换得到
 
 MobileNetV1模型文件中，网络结构存储在__model__文件中，预训练权重分别存储在多个独立文件中，部分文件如下图所示：
 ![img_mobilenetv1_inference](./images/img_mobilenetv1_inference.png)
 
-## 加载模型
-加载MobileNetV1的网络结构和预训练权重
-```c++
-std::vector<Place> valid_places({
-      Place{TARGET(kHost), PRECISION(kFloat)},
-      Place{TARGET(kARM), PRECISION(kFloat)},
-      Place{TARGET(kOpenCL), PRECISION(kFloat)},
-  });
-std::vector<Place> preferred_place({
-      Place{TARGET(kARM), PRECISION(kFloat)}
-  );  
-DeviceInfo::Init();
-DeviceInfo::Global().SetRunMode(LITE_POWER_HIGH, FLAGS_threads);
-lite::Predictor predictor;
-predictor.Build(model_dir, preferred_place, valid_places);
+## 模型优化
+使用提供的[Model Optimize Tool](./model_optimize_tool.md)优化模型，使得模型预测过程表现出优异的性能。
 
+- 编译生成model_optimize_tool
+- 使用model_optimize_tool优化模型
 ```
-具体可以参考paddlelite/lite/api/mobilenetv1_test.cc。其中，model_dir是MobileNetV1模型文件的路径，preferred_place选择执行Place，valid_places是可选的Place。
+./model_optimize_tool \
+    --model_dir=<you_model_dir> \
+    --optimize_out_type=(protobuf|naive_buffer) \
+    --optimize_out=<output_optimize_model_dir> \
+    --valid_targets=(arm|opencl|x86) \
+    --int8_mode=(ture|false)
+```
+- 得到优化后的模型
+![mobilenet_v1_opt](./images/mobilenet_v1_opt.png)
+
+## 加载模型
+加载MobileNetV1网络模型，创建predictor，具体可以参考```paddlelite/lite/api/model_test.cc```文件。
+```c++
+lite::DeviceInfo::Init();
+lite::DeviceInfo::Global().SetRunMode(lite::LITE_POWER_HIGH, thread_num);
+lite_api::MobileConfig config;
+config.set_model_dir(model_dir);
+auto predictor = lite_api::CreatePaddlePredictor(config);
+```
 
 ## 设定输入
-接下来可以设定模型的输入，得到input_tensor，此处我们设定输入值为1
+得到input_tensor，设置输入值，此处我们设定为全1
 ```c++
-auto* input_tensor = predictor.GetInput(0);
-input_tensor->Resize(DDim(std::vector<DDim::value_type>({1, 3, 224, 224})));
-auto* data = input_tensor->mutable_data<float>();
-auto item_size = input_tensor->dims().production();
-for (int i = 0; i < item_size; i++) {
-data[i] = 1;
+auto input_tensor = predictor->GetInput(j);
+input_tensor->Resize(input_shapes[j]);
+auto input_data = input_tensor->mutable_data<float>();
+int input_num = 1;
+for (int i = 0; i < input_shapes[j].size(); ++i) {
+  input_num *= input_shapes[j][i];
+}
+for (int i = 0; i < input_num; ++i) {
+  input_data[i] = 1.f;
 }
 ```
 
-## 执行并得到输出
-最后执行并获取输出
+## 执行并输出
+
 ```c++
 predictor.Run()；
 auto* out = predictor.GetOutput(0);

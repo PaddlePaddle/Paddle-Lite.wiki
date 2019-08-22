@@ -27,7 +27,7 @@ lite::Predictor predictor;
 predictor.Build(model_dir, preferred_place, valid_places);
 
 ```
-具体可以参考paddlelite/lite/api/mobilenetv1_test.cc。其中，model_dir是MobileNetV1模型文件的路径，preferred_place选择执行Place，valid_places是可选的Place。
+具体可以参考 `paddlelite/lite/api/mobilenetv1_test.cc` 。其中，model_dir是MobileNetV1模型文件的路径，preferred_place选择执行Place，valid_places是可选的Place。
 
 ## 设定输入
 接下来可以设定模型的输入，得到input_tensor，此处我们设定输入值为1

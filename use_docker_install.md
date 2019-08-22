@@ -38,7 +38,7 @@ docker build -t paddlepaddle/paddle-lite .
 
 在base_path目录，执行如下代码创建Docker容器并进入容器
 
-```
+```sh
  docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite 
  /bin/bash
 ```
@@ -46,13 +46,15 @@ docker build -t paddlepaddle/paddle-lite .
 
 
 注意：下次进入容器可以直接运行如下命令
-```
+```sh
 docker start paddlelite_docker
 docker attach paddlelite_docker
 ```
 
 ## 编译Lite
 在Docker容器中，```cd /Paddle-Lite```进入Paddle-Lite目录，使用build.sh脚本编译
+
+**注意，执行脚本需要在 Paddle-Lite 根目录！！！**
 
 - 编译tiny publish so lib
     ```bash

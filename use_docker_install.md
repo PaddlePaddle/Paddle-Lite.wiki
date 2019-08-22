@@ -16,13 +16,13 @@ Lite为开发者提供Docker镜像，使用该镜像可以方便编译PaddleLite
     clone完毕后，在base_path目录下可以看到保存源码的Paddle-Lite目录。
 
 可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
-- 从Dockerhub直接拉取Docker镜像（推荐）
+### 从Dockerhub直接拉取Docker镜像（推荐）
 
     ```
     docker pull paddlepaddle/paddle-lite
     ```
     拉取需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
-- 从DockFile编译出Docker镜像
+### 从DockFile编译出Docker镜像
 
     如果不选择直接拉取Docker镜像，也可以在base_path目录下，执行如下代码编译出Docker镜像：
     

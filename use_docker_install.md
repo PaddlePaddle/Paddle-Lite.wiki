@@ -18,29 +18,29 @@ Lite为开发者提供Docker镜像，使用该镜像可以方便编译PaddleLite
 可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
 ### 从Dockerhub直接拉取Docker镜像（推荐）
 
-    ```
-    docker pull paddlepaddle/paddle-lite
-    ```
-    拉取需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
+```
+docker pull paddlepaddle/paddle-lite:2.0.0_beta
+```
+拉取需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
 ### 从DockFile编译出Docker镜像
 
-    如果不选择直接拉取Docker镜像，也可以在base_path目录下，执行如下代码编译出Docker镜像：
+如果不选择直接拉取Docker镜像，也可以在base_path目录下，执行如下代码编译出Docker镜像：
     
-    ```
-    cd Paddle-Lite/lite/tools
-    mkdir mobile_image
-    cp Dockerfile.mobile mobile_image/Dockerfile
-    cd mobile_image
-    docker build -t paddlepaddle/paddle-lite .
-    ```
-    编译需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
-
+```
+cd Paddle-Lite/lite/tools
+mkdir mobile_image
+cp Dockerfile.mobile mobile_image/Dockerfile
+cd mobile_image
+docker build -t paddlepaddle/paddle-lite .
+```
+拉取需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
 ## 创建Docker容器
 
 在base_path目录，执行如下代码创建Docker容器并进入容器
 
 ```
-docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite /bin/bash
+ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite 
+ /bin/bash
 ```
 我们将容器命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，执行上述命令自动进入容器中。
 

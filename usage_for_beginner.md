@@ -37,7 +37,7 @@ input_tensor->Resize(DDim(std::vector<DDim::value_type>({1, 3, 224, 224})));
 auto* data = input_tensor->mutable_data<float>();
 auto item_size = input_tensor->dims().production();
 for (int i = 0; i < item_size; i++) {
-data[i] = 1;
+  data[i] = 1;
 }
 ```
 

@@ -62,3 +62,4 @@ auto* out = predictor.GetOutput(0);
 LOG(INFO) << "dims " << out->dims();
 LOG(INFO) << "out data size: " << out->data_size();
 ```
+输出为```dims dims{1000,}， out data size: 1000```

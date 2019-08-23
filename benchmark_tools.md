@@ -1,6 +1,6 @@
 # Benchmark 测试方法
 
-## 准备benchmark_bin
+## 编译benchmark_bin
 
 1. 按照[源码编译](./use_docker_install.md)配置Lite的docker编译环境
 

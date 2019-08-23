@@ -1,5 +1,5 @@
 # 新人指南
-请参考[源码编译](./use_docker_install.md)确保Lite可以正确编译，下面以MobileNetV1为例，详细说明使用方法。
+请参考[源码编译](./use_docker_install.md)确保 Lite 可以正确编译，下面以 MobileNetV1 模型为例，详细说明使用方法。
 
 ## 准备模型
 Lite支持PaddlePaddle训练好的模型，MobileNetV1模型由以下三种方式得到：
@@ -15,7 +15,7 @@ MobileNetV1模型文件中，网络结构存储在__model__文件中，预训练
 
 - 编译生成model_optimize_tool
 - 使用model_optimize_tool优化模型
-```
+```bash
 ./model_optimize_tool \
     --model_dir=<you_model_dir> \
     --optimize_out_type=(protobuf|naive_buffer) \
@@ -32,6 +32,7 @@ lite::DeviceInfo::Init();
 lite::DeviceInfo::Global().SetRunMode(lite::LITE_POWER_HIGH, thread_num);
 lite_api::MobileConfig config;
 config.set_model_dir(model_dir);
+
 auto predictor = lite_api::CreatePaddlePredictor(config);
 ```
 

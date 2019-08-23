@@ -13,7 +13,7 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 3. 编译完成，优化工具在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool```
 
 ## 使用方法
-1. 准备需要优化的模型，如下：
+1. 准备需要优化的模型，如果模型的每个权重不是单独保存成一个文件，需要转换成如下形式：
 ![img_mobilenetv1_inference](./images/img_mobilenetv1_inference.png)
 
 2. 将model_optimize_tool和需要优化的模型文件push到手机端

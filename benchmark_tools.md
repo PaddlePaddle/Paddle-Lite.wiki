@@ -2,9 +2,9 @@
 
 ## 编译benchmark_bin
 
-1. 按照[源码编译](./use_docker_install.md)配置lite编译环境
+1. 按照[源码编译](./use_docker_install.md)配置Lite编译环境
 
-2. 在docker容器中，```cd /paddlelite```进入Lite目录，使用ci_build.sh脚本进行编译
+2. 在docker容器中，进入Lite目录```cd /paddlelite```，使用ci_build.sh脚本进行编译
 
     * 编译ARM-V7 benchmark_bin
     ```shell
@@ -30,8 +30,8 @@ wget https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_mode
 1. 将手机连接电脑，确保处于调试状态
 
 2. 使用```/paddlelite/lite/tools/benchmark.sh```脚本执行测试。
-* 输入ARMV7或者ARMV8的benchmark_bin的完整路径、测试模型的目录，测试结束后在当前目录的result.txt可以看到结果
-* 假设benchmark_bin和test_models在benchmark.sh当前目录，则
+* 输入ARMV7或者ARMV8的benchmark_bin的完整路径、测试模型的目录，测试结束后在当前目录的result.txt可以看到结果数据
+* 比如，当benchmark.sh、benchmark_bin和模型文件（test_models）在相同路径下，执行
     ```
     sh benchmark.sh ./benchmark_bin ./test_models
     ```

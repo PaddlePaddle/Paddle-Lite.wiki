@@ -39,8 +39,11 @@ auto predictor = lite_api::CreatePaddlePredictor(config);
 ## 设定输入
 得到input_tensor，设置输入值，此处我们设定为全1
 ```c++
+// 获取第 j 个 tensor 的句柄
 auto input_tensor = predictor->GetInput(j);
 input_tensor->Resize(input_shapes[j]);
+
+// 获取数据指针，以塞入数据
 auto input_data = input_tensor->mutable_data<float>();
 int input_num = 1;
 for (int i = 0; i < input_shapes[j].size(); ++i) {

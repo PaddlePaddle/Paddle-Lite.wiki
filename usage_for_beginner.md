@@ -23,8 +23,7 @@ MobileNetV1模型文件中，网络结构存储在__model__文件中，预训练
     --valid_targets=(arm|opencl|x86) \
     --int8_mode=(ture|false)
 ```
-- 得到优化后的模型
-![mobilenet_v1_opt](./images/mobilenet_v1_opt.png)
+- 得到优化后的模型，包括__model__.nb文件和param.nb文件
 
 ## 加载模型
 加载MobileNetV1网络模型，创建predictor，具体可以参考```paddlelite/lite/api/model_test.cc```文件。

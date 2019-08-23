@@ -4,17 +4,17 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 
 ## 编译:
 
-1. 参照 [编译安装](use_docker_install) 中的配置环境和编译命令
-2. 检查并切换到develop分支
-2. 使用cmake命令构建目标，执行如下命令编译model_optimize_tool
+1. 参照 [编译安装](use_docker_install) 进行环境配置和编译
+2. 进入docker中paddlelite目录，检查并切换到develop分支
+2. 使用cmake构建目标，执行如下命令编译model_optimize_tool
 ```bash
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 ```
-3. model_optimize_tool在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api```目录
+3. 编译完成，优化工具在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool```
 
 ## 使用方法：
 1. 将model_optimize_tool和需要优化的模型文件push到手机端
-2. 使用model_optimize_tool优化模型，优化后的模型包括__model__.nb和param.nb文件
+2. 使用model_optimize_tool对模型进行优化，优化后的模型包括__model__.nb和param.nb文件。model_optimize_tool使用说明如下：
 ```shell
 ./model_optimize_tool \
     --model_dir=<you_model_dir> \

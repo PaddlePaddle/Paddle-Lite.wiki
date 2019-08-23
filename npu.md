@@ -88,3 +88,13 @@ predictor.GenNPURuntimeProgram();
 
 predictor.Run();
 ```
+
+# FAQ
+
+## 关于开发板
+
+由于该框架针对的是华为HiAI最新的NPU架构，应该还没有现成的开发板集成了该架构的NPU，所以通常看到的比如海思2359A上的NPU不一样的。
+
+## 关于手机
+
+支持目前最新的是华为810上，以及未来要发布的NPU系列手机。

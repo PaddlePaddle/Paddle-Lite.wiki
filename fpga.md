@@ -4,7 +4,7 @@ Paddle Lite支持基于arm的fpga zu3/zu5/zu9的模型预测，提供armv8的交
 
 Lite基于fpga运行模型需要相应的fpga驱动，目前只支持百度edgeboard开发板
 
-- **Lite实现fpga简介**
+*Lite实现fpga简介*
 Lite支持fpga作为后端硬件进行模型推理，其主要特性如下：
 
 - Lite中fpga的kernel（feed、fetch除外）均以FP16、NHWC的格式作为输入输出格式，所有的weights和bias仍为FP32、NCHW的格式，feed的输入和fetch的输出均为FP32、NCHW格式的数据，在提升计算速度的同时能做到用户对数据格式无感知

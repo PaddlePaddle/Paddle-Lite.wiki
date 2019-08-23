@@ -2,9 +2,9 @@
 
 ## 编译benchmark_bin
 
-1. 按照[源码编译](./use_docker_install.md)配置Lite编译环境
+1. 按照[源码编译](./use_docker_install.md)配置Lite的docker编译环境
 
-2. 在docker容器中，进入Lite目录```cd /paddlelite```，使用ci_build.sh脚本进行编译
+2. 在docker容器中，进入Lite目录```cd /paddlelite```，使用ci_build.sh脚本进行编译benchmark_bin
 
     * 编译ARM-V7 benchmark_bin
     ```shell

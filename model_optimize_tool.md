@@ -4,7 +4,7 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 
 ## 编译:
 
-1. 参照 [编译安装](use_docker_install.md) 中的cmake命令构建目标。
+1. 参照 [编译安装](use_docker_install) 中的cmake命令构建目标。
 2. 执行`make model_optimize_tool -j4`编译model_optimize_tool
 
 ## 使用方法：

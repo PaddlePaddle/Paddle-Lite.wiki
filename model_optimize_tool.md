@@ -2,7 +2,7 @@
 
 Lite架构在预测过程中表现出来的高性能得益于其丰富的优化组件，其中包括量化、子图融合、混合调度、Kernel优选等等策略。为了使优化过程更加方便易用，我们提供了**Model Optimize Tool**来自动完成优化步骤，输出一个轻量的、最优的可执行模型。具体使用方法介绍如下：
 
-## 编译:
+## 编译model_optimize_tool
 
 1. 参照 [编译安装](use_docker_install) 进行环境配置和编译
 2. 进入docker中paddlelite目录，检查并切换到develop分支
@@ -12,9 +12,13 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 ```
 3. 编译完成，优化工具在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool```
 
-## 使用方法：
-1. 将model_optimize_tool和需要优化的模型文件push到手机端
-2. 使用model_optimize_tool对模型进行优化，优化后的模型包括__model__.nb和param.nb文件。model_optimize_tool使用说明如下：
+## 使用方法
+1. 准备需要优化的模型，如下：
+![img_mobilenetv1_inference](./images/img_mobilenetv1_inference.png)
+
+2. 将model_optimize_tool和需要优化的模型文件push到手机端
+
+3. 使用model_optimize_tool对模型进行优化，优化后的模型包括__model__.nb和param.nb文件。model_optimize_tool使用说明如下：
 ```shell
 ./model_optimize_tool \
     --model_dir=<you_model_dir> \

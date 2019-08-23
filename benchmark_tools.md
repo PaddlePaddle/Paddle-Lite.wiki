@@ -29,8 +29,8 @@ wget https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_mode
 
 1. 将手机连接电脑，确保处于调试状态
 2. 使用```/paddlelite/lite/tools/benchmark.sh```脚本执行测试
-* 需要设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的目录
-* 比如，benchmark.sh、benchmark_bin和模型文件（benchmark_models）在相同路径下，执行
+  * 需要设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的目录
+  * 比如，benchmark.sh、benchmark_bin和模型文件（benchmark_models）在相同路径下，执行
     ```
     sh benchmark.sh ./benchmark_bin ./test_models
     ```

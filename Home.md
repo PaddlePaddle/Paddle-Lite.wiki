@@ -28,7 +28,7 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 - [测试工具](./debug_tools)
 - [调试方法](./debug_tools)
 - [使用华为NPU](./npu)
-- [使用ARM GPU](./opencl)
+- [使用Android GPU](./opencl)
 - [使用FPGA](./fpga)
 
 ## 开发者文档

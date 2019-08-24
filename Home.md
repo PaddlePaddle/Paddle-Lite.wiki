@@ -6,6 +6,7 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 ## 简介
 - [技术特点](./tech_highlights)
 - [架构设计](./architecture)
+- [Android/IOS APP demo](https://github.com/PaddlePaddle/Paddle-Lite-Demo)
 
 ## 安装
 - [源码编译](./use_docker_install)

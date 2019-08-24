@@ -21,16 +21,16 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 2. 在docker容器中，检查当前路径是Paddle-Lite根目录，使用ci_build.sh脚本编译benchmark_bin
 
     * 编译ARM-V8 benchmark_bin
-    ```shell
-    ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv8" --arm_lang="gcc "  build_arm
-    ```
-    编译完成后，有```/paddlelite/build.lite.android.armv8.gcc/lite/api/benchmark_bin```
+        ```shell
+        ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv8" --arm_lang="gcc "  build_arm
+        ```
+        编译完成后，有```/paddlelite/build.lite.android.armv8.gcc/lite/api/benchmark_bin```
 
     * 编译ARM-V7 benchmark_bin
-    ```shell
-    ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv7" --arm_lang="gcc "  build_arm
-    ```
-    编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
+        ```shell
+        ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv7" --arm_lang="gcc "  build_arm
+        ```
+        编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
 
 ## 2. 模型
@@ -38,15 +38,15 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)并解压
   * 下载
 
-  下载benchmark_models.tar.gz模型文件到本地
-  ```sh
-  wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
-  ```
+    下载benchmark_models.tar.gz模型文件到本地
+    ```sh
+    wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
+    ```
   * 解压
-  解压benchmark_models.tar.gz文件到benchmark_models文件
-  ```sh
-  tar zxvf benchmark_models.tar.gz
-  ```
+    解压benchmark_models.tar.gz文件到benchmark_models文件
+    ```sh
+    tar zxvf benchmark_models.tar.gz
+    ```
 
 ## 3. 测试
 1. 将测试手机连接电脑，检查手机打开调试和文件传输
@@ -56,6 +56,6 @@ Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-i
     ```
     sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     ```
-3. 测试结束后在当前目录的result.txt可以看到结果数据
+3. 测试完毕，在当前目录的result.txt可以查看测试数据
 
 ## 4. 具体示例

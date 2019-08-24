@@ -2,7 +2,7 @@
 
 ## 1. benchmark_bin
 
-测试Lite的性能，我们首先需要编译或者下载编译好的benchmark_bin可执行文件。
+测试Lite的性能，我们首先需要准备benchmark_bin可执行文件
 
 ### 下载benchmark_bin
 

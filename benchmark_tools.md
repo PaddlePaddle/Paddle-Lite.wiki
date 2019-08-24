@@ -49,10 +49,10 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 
 ### 2.2. 模型
 
-Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)并解压
+Lite提供多个常见模型用于benchmark测试，您可以[下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)并解压
   * 下载
 
-    下载benchmark_models.tar.gz模型文件到本地
+    下载benchmark_models.tar.gz模型文件到本地，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。
     ```sh
     wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
     ```
@@ -61,6 +61,14 @@ Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-i
     ```sh
     tar zxvf benchmark_models.tar.gz
     ```
+您也可以选择单独下载模型测试
+| 说明         | 链接 |
+| ----------- | ---------- |
+| MobilenetV1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mobilenetv1.tar.gz) |
+| MobilenetV2 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mobilenetv2.tar.gz) |
+| ShufflenetV2 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/shufflenetv2.tar.gz) |
+| Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/squeezenet_v1.1.tar.gz) |
+| Mnasnet | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mnasnet.tar.gz) |
 
 ### 2.3. 测试
 1. 将测试手机连接电脑，检查手机打开调试和文件传输

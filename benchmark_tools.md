@@ -81,5 +81,3 @@ Lite提供多个常见模型用于benchmark测试，您可以[下载](https://pa
     sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     ```
 3. 测试完毕，在当前目录的result.txt可以查看测试数据
-
-## 3. 具体示例

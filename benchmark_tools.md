@@ -62,6 +62,7 @@ Lite提供多个常见模型用于benchmark测试，您可以[下载](https://pa
     tar zxvf benchmark_models.tar.gz
     ```
 您也可以选择单独下载模型测试
+
 | 说明         | 链接 |
 | ------------------- | ------------------------------------------------------------ |
 | MobilenetV1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mobilenetv1.tar.gz) |

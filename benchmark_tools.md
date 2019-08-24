@@ -51,8 +51,9 @@ Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-i
 ## 3. 测试
 1. 将测试手机连接电脑，检查手机打开调试和文件传输
 2. 使用```/PaddleLite/lite/tools/benchmark.sh```脚本执行测试
-  * 设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的目录
-  * 比如，benchmark.sh、benchmark_bin_v8和模型文件（benchmark_models）在相同路径下，执行
+    * 考虑到使用docker编译Lite，可以将benchmark.sh拷贝到docker外的目录
+    * 执行benchmark.sh脚本，需要设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的路径
+    * 比如，benchmark.sh、可执行文件（benchmark_bin_v8）和模型文件（benchmark_models）在相同路径下，执行如下命令开始测试
     ```
     sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     ```

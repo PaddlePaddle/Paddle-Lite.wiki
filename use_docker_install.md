@@ -33,8 +33,6 @@ docker build -t paddlepaddle/paddle-lite .
 假定当前路径是base_path，
 ```
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
-或者
-git clone git@github.com:PaddlePaddle/Paddle-Lite.git
 ```
 clone完毕后，在当前路径下可以看到保存源码的Paddle-Lite目录。
 

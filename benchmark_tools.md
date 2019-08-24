@@ -63,11 +63,12 @@ Lite提供多个常见模型用于benchmark测试，您可以[下载](https://pa
     ```
 您也可以选择单独下载模型测试
 | 说明         | 链接 |
-| ----------- | ---------- |
+| ------------------- | ------------------------------------------------------------ |
 | MobilenetV1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mobilenetv1.tar.gz) |
 | MobilenetV2 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mobilenetv2.tar.gz) |
 | ShufflenetV2 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/shufflenetv2.tar.gz) |
-| Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/squeezenet_v1.1.tar.gz) |
+| Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/squeezenet_v1.1.tar.gz) 
+ |
 | Mnasnet | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mnasnet.tar.gz) |
 
 ### 2.3. 测试

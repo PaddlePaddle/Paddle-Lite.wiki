@@ -76,6 +76,13 @@ docker attach paddlelite_docker
     - `full_publish` ：编译适用于所有平台的部署库
     - `test`：单元测试（开发用）
 
+编译最终产物位于 `build.lite.xxx.xxx.xxx` 下的 `inference_lite_lib.xxx.xxx` ，比如 android 下 armv7 的产物位于
+![](https://user-images.githubusercontent.com/328693/63631174-5c53e580-c656-11e9-8726-d8cf7500a7f2.png)
+
+相应的内容（可能）如下
+
+![](https://user-images.githubusercontent.com/328693/63631178-65dd4d80-c656-11e9-804e-c091963f6dc0.png)
+
 ## 补充说明
 
 * 当您需要第二次进入Docker容器中，使用如下命令：

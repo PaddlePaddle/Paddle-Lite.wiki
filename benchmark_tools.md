@@ -34,16 +34,22 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 
 ## 2. 模型
 
-Lite提供常见模型用于benchmark测试，可以直接[下载](https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_models.tar.gz)并解压到本地
-```
-wget https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_models.tar.gz
-```
+Lite提供常见模型用于benchmark测试，可以直接[下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)并解压。
+  * 下载
+  下载benchmark_models.tar.gz模型文件保存到本地
+  ```sh
+  wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
+  ```
+  * 解压
+  解压到benchmark_models文件
+  ```sh
+  tar zxvf benchmark_models.tar.gz
+  ```
 
 ## 3. 测试
-
-1. 将手机连接电脑，确保处于调试状态
-2. 使用```/paddlelite/lite/tools/benchmark.sh```脚本执行测试
-  * 需要设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的目录
+1. 将手机连接电脑，检查手机打开调试，代开文件传输
+2. 使用```/PaddleLite/lite/tools/benchmark.sh```脚本执行测试
+  * 设置ARMV7或者ARMV8版本benchmark_bin的完整路径、测试模型的目录
   * 比如，benchmark.sh、benchmark_bin和模型文件（benchmark_models）在相同路径下，执行
     ```
     sh benchmark.sh ./benchmark_bin ./benchmark_models

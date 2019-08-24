@@ -29,7 +29,7 @@ docker build -t paddlepaddle/paddle-lite .
 ```
 编译需要一定时间，完成后可以使用```docker images```看到新增的```paddlepaddle/paddle-lite```镜像。
 
-## Clone paddlelite_repo代码
+## Clone PaddleLite代码
 假定当前路径是base_path，
 ```
 git clone <paddlelite_repo>.git

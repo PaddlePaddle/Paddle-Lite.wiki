@@ -1,6 +1,6 @@
 # Benchmark 测试方法
 
-## 1 benchmark_bin
+## 1. benchmark_bin
 
 测试Lite的性能，我们首先需要编译或者下载编译好的benchmark_bin可执行文件。
 
@@ -32,14 +32,14 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
     编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
 
-## 2 模型
+## 2. 模型
 
 Lite提供常见模型用于benchmark测试，可以直接[下载](https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_models.tar.gz)并解压到本地
 ```
 wget https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_models.tar.gz
 ```
 
-## 3 测试
+## 3. 测试
 
 1. 将手机连接电脑，确保处于调试状态
 2. 使用```/paddlelite/lite/tools/benchmark.sh```脚本执行测试
@@ -50,4 +50,4 @@ wget https://paddle-inference-dist.bj.bcebos.com/lite_benchmark%2Fbenchmark_mode
     ```
 3. 测试结束后在当前目录的result.txt可以看到结果数据
 
-## 4 具体示例
+## 4. 具体示例

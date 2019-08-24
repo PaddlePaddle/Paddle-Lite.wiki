@@ -1,10 +1,26 @@
 # Benchmark 测试方法
 
-## 1. benchmark_bin
+您可以选择“一键Benchmark”快速测试Lite性能，也可以按照“逐步测试说明”灵活测试Lite性能。
+
+## 1. 一键Benchmark
+* 将测试手机连接电脑，确保手机打开调试和文件传输
+* 下载run_benchmark.sh
+    ```sh
+    wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
+    ```
+* 执行run_benchmark.sh
+    ```sh
+    sh run_benchmark.sh
+    ```
+* 测试需要一定时间，测试完毕在电脑当前目录的result.txt文件查看测试结果
+
+## 2. 逐步测试说明
+
+### 2.1. benchmark_bin
 
 测试Lite的性能，首先需要准备benchmark_bin可执行文件
 
-### 下载benchmark_bin
+#### 下载benchmark_bin
 
 您可以[下载](https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8)已经编译好的benchmark_bin
 ```sh
@@ -12,7 +28,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 ```
 下载完成，本地有benchmark_bin_v8可执行文件
 
-### 编译benchmark_bin
+#### 编译benchmark_bin
 
 您也可以手动编译benchmark_bin
 
@@ -33,7 +49,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
     编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
 
-## 2. 模型
+### 2.2. 模型
 
 Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)并解压
   * 下载
@@ -48,7 +64,7 @@ Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-i
     tar zxvf benchmark_models.tar.gz
     ```
 
-## 3. 测试
+### 2.3. 测试
 1. 将测试手机连接电脑，检查手机打开调试和文件传输
 2. 使用```/PaddleLite/lite/tools/benchmark.sh```脚本执行测试
     * 考虑到使用docker编译Lite，可以将benchmark.sh拷贝到docker外的目录
@@ -59,4 +75,4 @@ Lite提供常见模型用于benchmark测试，您可以[下载](https://paddle-i
     ```
 3. 测试完毕，在当前目录的result.txt可以查看测试数据
 
-## 4. 具体示例
+## 3. 具体示例

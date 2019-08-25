@@ -1,3 +1,17 @@
+<!--ts-->
+   * [Benchmark 测试方法](#benchmark-测试方法)
+      * [1. 一键Benchmark](#1-一键benchmark)
+      * [2. 逐步测试说明](#2-逐步测试说明)
+            * [1. benchmark可执行文件](#1-benchmark可执行文件)
+            * [2. 下载模型](#2-下载模型)
+            * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
+            * [4. 测试](#4-测试)
+      * [3. 完整实例](#3-完整实例)
+
+<!-- Added by: yanchunwei, at: Sun Aug 25 23:31:16 CST 2019 -->
+
+<!--te-->
+
 # Benchmark 测试方法
 
 Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/command-line/adb)。可以选择“一键Benchmark”快速测试Lite性能，也可以按照“逐步测试说明”灵活测试Lite性能。

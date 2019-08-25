@@ -35,9 +35,9 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 2. 由源码编译出 `benchmark_bin` 文件
 也可以按照以下步骤手动编译出 `benchmark_bin` 文件
 
-* 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
+按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
 
-* 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
+下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
     **编译ARM-V8 benchmark_bin**
     ```shell
@@ -54,14 +54,14 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 #### 2. 下载模型
 PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
 
-1. 下载所有model并解压
+下载所有model并解压
 
 ```bash
 wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
 tar zxvf benchmark_models.tar.gz
 ```
 
-2. 也可以选择下载单个模型直接测试（模型需要放入当前路径的 `benchmark_models` 文件夹）
+也可以选择下载单个模型直接测试（模型需要放入当前路径的 `benchmark_models` 文件夹）
 
 | 说明            | 链接                                                         |
 | --------------- | ------------------------------------------------------------ |

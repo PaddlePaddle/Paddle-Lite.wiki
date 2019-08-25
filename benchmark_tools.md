@@ -2,13 +2,13 @@
    * [Benchmark 测试方法](#benchmark-测试方法)
       * [1. 一键Benchmark](#1-一键benchmark)
       * [2. 逐步测试说明](#2-逐步测试说明)
-            * [1. benchmark可执行文件](#1-benchmark可执行文件)
-            * [2. 下载模型](#2-下载模型)
-            * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
-            * [4. 测试](#4-测试)
+         * [1. benchmark可执行文件](#1-benchmark可执行文件)
+         * [2. 下载模型](#2-下载模型)
+         * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
+         * [4. 测试](#4-测试)
       * [3. 完整实例](#3-完整实例)
 
-<!-- Added by: yanchunwei, at: Sun Aug 25 23:31:16 CST 2019 -->
+<!-- Added by: yanchunwei, at: Sun Aug 25 23:35:28 CST 2019 -->
 
 <!--te-->
 
@@ -38,7 +38,7 @@ sh run_benchmark.sh
 
 ## 2. 逐步测试说明
 
-#### 1. benchmark可执行文件
+### 1. benchmark可执行文件
 通过在Android手机上运行benchmark_bin文件可以测试PaddleLite的性能，benchmark_bin文件可以由Lite源码编译得到，也可以直接下载得到。
 
 1. 直接下载 [benchmark_bin](https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8) 可执行文件
@@ -65,7 +65,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
     ```
     编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
-#### 2. 下载模型
+### 2. 下载模型
 PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
 
 下载所有model并解压
@@ -85,11 +85,11 @@ tar zxvf benchmark_models.tar.gz
 | Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/squeezenet_v1.1.tar.gz) |
 | Mnasnet         | [下载](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/mnasnet.tar.gz) |
 
-#### 3. benchmark.sh 脚本
+### 3. benchmark.sh 脚本
 
 benchmark测试的执行脚本`benchmark.sh` 位于源码中的`/PaddleLite/lite/tools/benchmark.sh`位置，测试时需要将`benchmark.sh`、 `benchmark_bin` 、 `benchmark_models` 文件复制到同一目录下。
 
-#### 4. 测试
+### 4. 测试
 
 1. 手机以开发者模式连接电脑（电脑需要提前安装[adb](https://developer.android.com/studio/command-line/adb)）
 

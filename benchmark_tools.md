@@ -35,9 +35,9 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 2. 由源码编译出 `benchmark_bin` 文件
 也可以按照以下步骤手动编译出 `benchmark_bin` 文件
 
-1. 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
+    1. 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
 
-2. 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
+    2. 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
     **编译ARM-V8 benchmark_bin**
     ```shell
@@ -91,11 +91,11 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
 
 1. 将测试手机连接电脑，确保手机打开调试模式和文件传输，执行```adb devices```，可以看到连接的设备
 
-![图片](http://agroup-bos.cdn.bcebos.com/c037322d77460b67ed55ddeb7efff7d5d6bef90d)
+    ![图片](http://agroup-bos.cdn.bcebos.com/c037322d77460b67ed55ddeb7efff7d5d6bef90d)
 
 2. 下载run_benchmark.sh
 
-   打开终端，执行如下命令
+    打开终端，执行如下命令
     ```sh
     wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
     ```
@@ -103,14 +103,12 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     ![图片](http://agroup-bos.cdn.bcebos.com/37136ff643f73af4dcbb89e8ee656cc1f35cc7ec)
 
 3. 执行run_benchmark.sh
-   执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
+    执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
     ```sh
     sh run_benchmark.sh
     ```
 
 4. 测试需要一定时间，测试完毕后，可以在当前目录的result.txt文件查看到测试结果。
-![图片](http://agroup-bos.cdn.bcebos.com/1da10aedf9120912c3a0e3e8226a311b02f32bdc)
-
-下面是在华为Mate10（麒麟910 CPU）上的测试结果
-   
-![图片](http://agroup-bos.cdn.bcebos.com/1e6907e58a6f68d6daf8bdeed9d25d0321008511)
+    ![图片](http://agroup-bos.cdn.bcebos.com/1da10aedf9120912c3a0e3e8226a311b02f32bdc)
+    下面是在华为Mate10（麒麟910 CPU）上的测试结果 
+    ![图片](http://agroup-bos.cdn.bcebos.com/1e6907e58a6f68d6daf8bdeed9d25d0321008511)

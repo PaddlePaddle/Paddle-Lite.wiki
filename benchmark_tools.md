@@ -35,9 +35,9 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 2. 由源码编译出 `benchmark_bin` 文件
 也可以按照以下步骤手动编译出 `benchmark_bin` 文件
 
-    1. 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
+    按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
 
-    2. 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
+    下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
     **编译ARM-V8 benchmark_bin**
     ```shell

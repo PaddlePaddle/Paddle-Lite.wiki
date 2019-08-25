@@ -35,9 +35,9 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 2. 由源码编译出 `benchmark_bin` 文件
 也可以按照以下步骤手动编译出 `benchmark_bin` 文件
 
-按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
+1. 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
 
-下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
+2. 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
     **编译ARM-V8 benchmark_bin**
     ```shell
@@ -109,4 +109,8 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     ```
 
 4. 测试需要一定时间，测试完毕后，可以在当前目录的result.txt文件查看到测试结果。
+![图片](http://agroup-bos.cdn.bcebos.com/1da10aedf9120912c3a0e3e8226a311b02f32bdc)
 
+下面是在华为Mate10（麒麟910 CPU）上的测试结果
+   
+![图片](http://agroup-bos.cdn.bcebos.com/1e6907e58a6f68d6daf8bdeed9d25d0321008511)

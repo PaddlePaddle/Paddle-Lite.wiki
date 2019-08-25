@@ -51,11 +51,11 @@ Model Optimize Tool的详细介绍，请您参考 [模型优化方法](./model_o
 在上一节中，我们已经通过Model Optimize Tool获取到了优化后的模型，使用优化模型进行预测也十分的简单。为了方便您的使用，Lite进行了良好的API设计，隐藏了大量您不需要投入时间研究的细节。您只需要简单的五步即可使用Lite在移动端完成预测（以C++ API进行说明）：
 
 
-1. 声明MobileConfig。在config中您只需要指定模型的输入路径，如config.set_model_dir(FLAGS_model_dir)。
-2. 创建Predictor。Predictor即为Lite框架的预测引擎，为了方便您的使用我们提供了CreatePaddlePredictor接口，你只需要简单的执行一行代码即可完成预测引擎的初始化，std::shared_ptr<PaddlePredictor> predictor = CreatePaddlePredictor<MobileConfig>(config)。
-3. 准备输入。执行predictor->GetInput(0)您将会获得输入的第0个field，同样的，如果您的模型有多个输入，那您可以执行predictor->GetInput(i)来获取相应的输入变量。得到输入变量后您可以使用Resize方法指定其具体大小，并填入输入值。
-4. 执行预测。您只需要执行predictor->Run()即可使用Lite框架完成预测。
-5. 获取输出。与输入类似，您可以使用predictor->GetOutput(i)来获得输出的第i个变量。您可以通过其shape()方法获取输出变量的维度，通过data<T>()模板方法获取其输出值。
+1. 声明MobileConfig。在config中您只需要指定模型的输入路径，如 `config.set_model_dir(FLAGS_model_dir)` 。
+2. 创建Predictor。Predictor即为Lite框架的预测引擎，为了方便您的使用我们提供了 `CreatePaddlePredictor` 接口，你只需要简单的执行一行代码即可完成预测引擎的初始化，`std::shared_ptr<PaddlePredictor> predictor = CreatePaddlePredictor(config)` 。
+3. 准备输入。执行predictor->GetInput(0)您将会获得输入的第0个field，同样的，如果您的模型有多个输入，那您可以执行 `predictor->GetInput(i)` 来获取相应的输入变量。得到输入变量后您可以使用Resize方法指定其具体大小，并填入输入值。
+4. 执行预测。您只需要执行 `predictor->Run()` 即可使用Lite框架完成预测。
+5. 获取输出。与输入类似，您可以使用 `predictor->GetOutput(i)` 来获得输出的第i个变量。您可以通过其shape()方法获取输出变量的维度，通过 `data<T>()` 模板方法获取其输出值。
 
 
 

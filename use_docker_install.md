@@ -85,6 +85,7 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 ## 具体步骤
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
+
 1、安装基础软件
 
 ```

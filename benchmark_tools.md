@@ -10,6 +10,7 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 ```bash
 wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
 ```
+
 3.  执行 `run_benchmark.sh` 脚本
 
 ```sh
@@ -38,22 +39,21 @@ sh run_benchmark.sh
 ```sh
 wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 ```
-2. 由源码编译出 `benchmark_bin` 文件
 
-​        也可以按照以下步骤手动编译出 `benchmark_bin` 文件
+2. 由源码编译出 `benchmark_bin` 文件
+也可以按照以下步骤手动编译出 `benchmark_bin` 文件
+
 * 按照“[源码编译](./use_docker_install.md)”配置Lite的编译环境
 
 * 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
-    **编译ARM-V8 benchmark_bin**
-    
+    ** 编译ARM-V8 benchmark_bin**
     ```shell
     ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv8" --arm_lang="gcc "  build_arm
     ```
-编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
+    编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
     
-    **编译ARM-V7 benchmark_bin**
-    
+    ** 编译ARM-V7 benchmark_bin**
     ```bash
     ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv7" --arm_lang="gcc "  build_arm
     ```

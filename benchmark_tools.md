@@ -18,7 +18,8 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 
 ## 1. 一键Benchmark
 1. 安卓手机以开发者模式连接到电脑，输入``adb devices``命令可以查看当前连接到的设备
-![图片](http://agroup-bos.cdn.bcebos.com/c037322d77460b67ed55ddeb7efff7d5d6bef90d)
+
+![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
 
 2. 下载 `run_benchmark.sh` 脚本
 ```bash
@@ -32,10 +33,10 @@ sh run_benchmark.sh
 `run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin` 到本地，自动下载并执行测试脚本 `benchmark.sh` 。
  `benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result.txt` 。
 测试过程结束截图：
-![图片](http://agroup-bos.cdn.bcebos.com/3bb5d38b0c30cd8afa33e316f5922bf60177fc1e)
-测试结果保存在当前目录下的 result.txt 文件：
-![图片](http://agroup-bos.cdn.bcebos.com/1da10aedf9120912c3a0e3e8226a311b02f32bdc)
+![image-2](https://user-images.githubusercontent.com/45189361/63652071-d1c2d180-c78e-11e9-9742-7dd6317dc36f.png)
 
+测试结果保存在当前目录下的 result.txt 文件：
+![image-3](https://user-images.githubusercontent.com/45189361/63652072-d7201c00-c78e-11e9-8812-7f8f9e4ec3f6.png)
 ## 2. 逐步测试说明
 
 ### 1. benchmark可执行文件
@@ -105,7 +106,7 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
 
 1. 将测试手机连接电脑，确保手机打开调试模式和文件传输，执行```adb devices```，可以看到连接的设备
 
-    ![图片](http://agroup-bos.cdn.bcebos.com/c037322d77460b67ed55ddeb7efff7d5d6bef90d)
+    ![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
 
 2. 下载run_benchmark.sh
 
@@ -114,15 +115,20 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
     ```
 ​    下载run_benchmark.sh脚本
-    ![图片](http://agroup-bos.cdn.bcebos.com/37136ff643f73af4dcbb89e8ee656cc1f35cc7ec)
+
+    ![image-4](https://user-images.githubusercontent.com/45189361/63652074-d9827600-c78e-11e9-9ea7-35408721cb26.png)
 
 3. 执行run_benchmark.sh
+
     执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
     ```sh
     sh run_benchmark.sh
     ```
 
 4. 测试需要一定时间，测试完毕后，可以在当前目录的result.txt文件查看到测试结果。
-    ![图片](http://agroup-bos.cdn.bcebos.com/1da10aedf9120912c3a0e3e8226a311b02f32bdc)
+
+    ![image-5](https://user-images.githubusercontent.com/45189361/63652075-dbe4d000-c78e-11e9-9cd5-30f1ea48ea02.png)
+
     下面是在华为Mate10（麒麟910 CPU）上的测试结果 
-    ![图片](http://agroup-bos.cdn.bcebos.com/1e6907e58a6f68d6daf8bdeed9d25d0321008511)
+
+    ![image-6](https://user-images.githubusercontent.com/45189361/63652076-e010ed80-c78e-11e9-9c22-ddf6b4cf630e.png)

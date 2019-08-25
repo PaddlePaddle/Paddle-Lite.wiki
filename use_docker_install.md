@@ -11,7 +11,7 @@
 
 ## 准备Docker镜像
 
-您可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
+可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
 
 ### 从Dockerhub直接拉取Docker镜像（推荐）
 

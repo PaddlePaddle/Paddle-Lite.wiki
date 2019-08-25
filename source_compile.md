@@ -1,12 +1,12 @@
 <!--ts-->
    * [一、环境准备](#一环境准备)
       * [1、 Docker开发环境](#1-docker开发环境)
-      * [Docker简介](#docker简介)
-      * [准备Docker镜像](#准备docker镜像)
-         * [从Dockerhub直接拉取Docker镜像（推荐）](#从dockerhub直接拉取docker镜像推荐)
-         * [从DockFile编译出Docker镜像](#从dockfile编译出docker镜像)
-      * [创建Docker容器](#创建docker容器)
-      * [补充说明](#补充说明)
+         * [Docker简介](#docker简介)
+         * [准备Docker镜像](#准备docker镜像)
+            * [从Dockerhub直接拉取Docker镜像（推荐）](#从dockerhub直接拉取docker镜像推荐)
+            * [从DockFile编译出Docker镜像](#从dockfile编译出docker镜像)
+         * [创建Docker容器](#创建docker容器)
+         * [补充说明](#补充说明)
       * [2、Linux 开发环境](#2linux-开发环境)
          * [环境要求](#环境要求)
          * [具体步骤](#具体步骤)
@@ -15,7 +15,7 @@
       * [编译源代码](#编译源代码)
       * [编译选项](#编译选项)
 
-<!-- Added by: yanchunwei, at: Sun Aug 25 23:26:05 CST 2019 -->
+<!-- Added by: yanchunwei, at: Sun Aug 25 23:28:15 CST 2019 -->
 
 <!--te-->
 
@@ -25,22 +25,22 @@
 
 ## 1、 Docker开发环境
 
-## Docker简介
+### Docker简介
 
 [Docker](https://www.docker.com/) 是一个开源的应用容器引擎, 使用沙箱机制创建独立容器，方便运行不同程序。Docker初学者可以参考[Docker使用方法](https://thenewstack.io/docker-station-part-one-essential-docker-concepts-tools-terminology/)正确安装Docker。
 
-## 准备Docker镜像
+### 准备Docker镜像
 
 可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
 
-### 从Dockerhub直接拉取Docker镜像（推荐）
+#### 从Dockerhub直接拉取Docker镜像（推荐）
 
 ```
 docker pull paddlepaddle/paddle-lite:2.0.0_beta
 ```
 
 
-### 从DockFile编译出Docker镜像
+#### 从DockFile编译出Docker镜像
 
 如果不直接拉取Docker镜像，也可以下载源码编译出Docker镜像：
     
@@ -56,7 +56,7 @@ docker build -t paddlepaddle/paddle-lite .
 镜像准备成功后可以使用```docker images```命令可以看到新增的```paddlepaddle/paddle-lite```镜像。
 
 
-## 创建Docker容器
+### 创建Docker容器
 
 在base_path目录，执行如下代码创建Docker容器并进入容器
 
@@ -65,7 +65,7 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 ```
 容器被命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，上述命令自动进入容器中。
 
-## 补充说明
+### 补充说明
 
 * 当您需要第二次进入Docker容器中，使用如下命令：
 

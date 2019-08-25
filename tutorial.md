@@ -19,7 +19,8 @@ $ adb shell
 ```
 注意：如果系统不能识别adb命令，请参考https://developer.android.google.cn/studio/releases/platform-tools 安装适合PC机的Android SDK
 - 进入手机shell后，执行如下命令：
-```
+
+```bash
 $ cd /data/local/tmp
 $ ./model_optimize_tool \
     --model_dir=<you_model_dir> \
@@ -28,9 +29,11 @@ $ ./model_optimize_tool \
     --valid_targets=(arm|opencl|x86) \
     --int8_mode=(ture|false)
 ```
+
 ## 2. ARM Linux
 - 将build.lite.android.armv8.gcc/lite/api目录下的model_optimize_tool拷贝至ARM Linux设备的/home/[user]/目录下(例如采用scp方式)，然后在ARM Linux设备的/home/[user]/目录下直接执行如下命令：
-```
+
+```bash
 $ ./model_optimize_tool \
     --model_dir=<you_model_dir> \
     --optimize_out_type=(protobuf|naive_buffer) \

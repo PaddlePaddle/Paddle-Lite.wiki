@@ -115,7 +115,6 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
     wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
     ```
 ​    下载run_benchmark.sh脚本
-
     ![image-4](https://user-images.githubusercontent.com/45189361/63652074-d9827600-c78e-11e9-9ea7-35408721cb26.png)
 
 3. 执行run_benchmark.sh

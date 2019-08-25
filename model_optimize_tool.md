@@ -4,7 +4,7 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 
 ## 编译model_optimize_tool
 
-1. 参照 [编译安装](use_docker_install) 进行环境配置和编译
+1. 参照 [编译安装](./source_compile) 进行环境配置和编译
 2. 进入docker中PaddleLite根目录，```git checkout 2.0.0-beta```切换到2.0.0-beta
 2. 使用cmake构建目标，执行如下命令编译model_optimize_tool
 ```bash

@@ -103,4 +103,4 @@ Lite提供多个常见模型用于benchmark测试，您可以[下载](https://pa
     ```
 
 * 测试需要一定时间，测试完毕后，可以在电脑当前目录的result.txt文件查看测试结果。下面是在华为Mate10（麒麟910 CPU）上的测试结果
-![phone_list](./images/benchmark_result.png)
+<img src="./images/benchmark_result.png" width = 50% height = 50%  align=center>

@@ -128,13 +128,13 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models result_armv8.txt
 
 **连接手机**
 
-将测试手机连接电脑，确保手机打开调试模式和文件传输，执行```adb devices```，可以看到连接的设备。
+将测试手机连接电脑，确保手机打开调试模式和文件传输。打开终端，执行```adb devices```，可以看到连接的设备。
 
-![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
+![image-1](https://user-images.githubusercontent.com/52520497/63687477-5bc67500-c837-11e9-919d-0f667cdc5e81.png)
 
 **下载run_benchmark.sh**
 
-打开终端，执行如下命令
+执行如下命令
 
 ```sh
 wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
@@ -142,11 +142,11 @@ wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 
 下载run_benchmark.sh脚本
 
-![image-4](https://user-images.githubusercontent.com/45189361/63652074-d9827600-c78e-11e9-9ea7-35408721cb26.png)
+![image](https://user-images.githubusercontent.com/52520497/63691998-48210b80-c843-11e9-906a-ab64abea8bd5.png)
 
 **执行run_benchmark.sh**
 
-执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v7、benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
+执行如下命令，会自动下载模型文件（benchmark_models）、可执行文件（benchmark_bin_v7、benchmark_bin_v8）和benchmark.sh，然后测试所有模型在1、2和4线程的执行速度。
 
 ```sh
 sh run_benchmark.sh
@@ -156,8 +156,11 @@ sh run_benchmark.sh
 
 测试需要一定时间，测试完毕后，可以在当前目录的result_armv7.txt和result_armv8.txt文件查看到测试结果。
 
-![image-5](https://user-images.githubusercontent.com/45189361/63652075-dbe4d000-c78e-11e9-9cd5-30f1ea48ea02.png)
+华为Mate10（麒麟910 CPU）、ARM-V7的测试结果 
 
-下面是在华为Mate10（麒麟910 CPU）上的测试结果 
+![image](https://user-images.githubusercontent.com/52520497/63692302-f5941f00-c843-11e9-824e-00958aaea2e2.png)
 
-![image-6](https://user-images.githubusercontent.com/45189361/63652076-e010ed80-c78e-11e9-9c22-ddf6b4cf630e.png)
+华为Mate10（麒麟910 CPU）、ARM-V8的测试结果 
+
+![image](https://user-images.githubusercontent.com/52520497/63692353-0b094900-c844-11e9-8889-565418128f29.png)
+

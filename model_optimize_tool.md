@@ -24,7 +24,24 @@ chmod 777 model_optimize_tool
 3. 编译完成，优化工具在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool```
 
 ## 使用方法
-1. 准备需要优化的模型，如果模型的每个权重不是单独保存成一个文件，需要转换成如下形式：
+1. 准备需要优化的模型
+如果模型的权重全部保存到一个param文件中，则需要使用PaddlePaddle进行转换。
+```
+import paddle.fluid as fluid
+import numpy as np
+
+src_dir = ''
+model_filename = '__model__'
+params_filename = '__params__'
+save_dir = ''
+exe = fluid.Executor(fluid.CPUPlace())
+[inference_program, feed_target_names, fetch_targets] = \
+    fluid.io.load_inference_model(dirname=src_dir, executor=exe, model_filename=model_filename, params_filename=params_filename)
+
+with fluid.program_guard(inference_program):
+   fluid.io.save_inference_model(save_dir, feeded_var_names=feed_target_names, target_vars = fetch_targets, executor=exe)
+```
+安装PaddlePaddle，使用上述脚本加载模型并保存。保存模型的每个权重是单独保存成一个一个的文件，如下。
 ![img_mobilenetv1_inference](./images/img_mobilenetv1_inference.png)
 
 2. 将model_optimize_tool和需要优化的模型文件push到手机端

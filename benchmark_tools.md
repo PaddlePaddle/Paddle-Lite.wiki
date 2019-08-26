@@ -42,8 +42,7 @@ sh run_benchmark.sh
 
 `benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`，测试结束截图如下。
 
-![image-2](https://user-images.githubusercontent.com/52520497/63687628-a7791e80-c837-11e9-8bea-d28e02308d08.png)
-
+![image-2](https://user-images.githubusercontent.com/52520497/63690635-cbd8f900-c83f-11e9-8338-7563738bcc68.png)
 
 ## 二. 逐步测试说明
 

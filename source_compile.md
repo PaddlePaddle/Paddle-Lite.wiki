@@ -135,6 +135,7 @@ apt-get install  default-jdk
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 ```
+**如果已经有 NDK，可以跳过本步**
 
 5、在 .bashrc 或者 .bash_profile 中设置 NDK 环境变量，例如：
 
@@ -157,7 +158,7 @@ cd Paddle-Lite
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static tiny_publish
 
 ```
-- 编译full publish so lib，这里是适用于多平台的部署库，体积会稍大
+- 编译full publish so lib，这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
 ```bash
  ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 ```

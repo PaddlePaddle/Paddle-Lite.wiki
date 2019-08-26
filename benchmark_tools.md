@@ -153,11 +153,12 @@ sh run_benchmark.sh
 
 测试需要一定时间，测试完毕后，可以在当前目录的result_armv7.txt和result_armv8.txt文件查看到测试结果。
 
-华为Mate10（麒麟910 CPU）、ARM-V7的测试结果 
+ARM-V7的测试结果 
 
-![image](https://user-images.githubusercontent.com/52520497/63692302-f5941f00-c843-11e9-824e-00958aaea2e2.png)
+![image](https://user-images.githubusercontent.com/52520497/63693184-fa59d280-c845-11e9-8e61-9f4e76c136be.png)
 
-华为Mate10（麒麟910 CPU）、ARM-V8的测试结果 
 
-![image](https://user-images.githubusercontent.com/52520497/63692353-0b094900-c844-11e9-8889-565418128f29.png)
+ARM-V8的测试结果 
+
+![image](https://user-images.githubusercontent.com/52520497/63693252-25dcbd00-c846-11e9-8543-1962bd4e0639.png)
 

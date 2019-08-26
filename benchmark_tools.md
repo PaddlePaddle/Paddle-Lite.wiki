@@ -14,41 +14,54 @@
 
 # Benchmark 测试方法
 
-Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/command-line/adb)。可以选择“一键Benchmark”快速测试Lite性能，也可以按照“逐步测试说明”灵活测试Lite性能。
+Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/command-line/adb)。
 
-## 1. 一键Benchmark
-1. 安卓手机以开发者模式连接到电脑，输入``adb devices``命令可以查看当前连接到的设备
+可以选择“一键Benchmark”快速测试Lite性能，也可以按照“逐步测试说明”灵活测试Lite性能。
+
+## 一. 一键Benchmark
+
+**检查手机连接**
+
+安卓手机以开发者模式连接到电脑，输入``adb devices``命令可以查看当前连接到的设备
 
 ![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
 
-2. 下载 `run_benchmark.sh` 脚本
+**下载 `run_benchmark.sh` 脚本**
+
 ```bash
 wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
 ```
 
-3.  执行 `run_benchmark.sh` 脚本
+**执行 `run_benchmark.sh` 脚本**
+
 ```sh
 sh run_benchmark.sh
 ```
-`run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin` 到本地，自动下载并执行测试脚本 `benchmark.sh` 。
- `benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result.txt` 。
-测试过程结束截图：
+
+`run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
+
+`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result.txt` 。
+测试过程结束截图。
+
 ![image-2](https://user-images.githubusercontent.com/45189361/63652071-d1c2d180-c78e-11e9-9742-7dd6317dc36f.png)
 
-测试结果保存在当前目录下的 result.txt 文件：
+测试结果保存在当前目录下的 result.txt 文件。
+
 ![image-3](https://user-images.githubusercontent.com/45189361/63652072-d7201c00-c78e-11e9-8812-7f8f9e4ec3f6.png)
-## 2. 逐步测试说明
+
+## 二. 逐步测试说明
 
 ### 1. benchmark可执行文件
-通过在Android手机上运行benchmark_bin文件可以测试PaddleLite的性能，benchmark_bin文件可以由Lite源码编译得到，也可以直接下载得到。
+
+通过在Android手机上运行benchmark_bin文件可以测试PaddleLite的性能.benchmark_bin文件可以直接下载，也可以编译Lite源码得到。
 
 1. 直接下载 [benchmark_bin](https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8) 可执行文件
+
 ```sh
 wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 ```
 
 2. 由源码编译出 `benchmark_bin` 文件
-也可以按照以下步骤手动编译出 `benchmark_bin` 文件
 
     按照“[源码编译](./source_compile)”配置Lite的编译环境
 
@@ -67,6 +80,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
     编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
 ### 2. 下载模型
+
 PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
 
 下载所有model并解压
@@ -76,7 +90,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_mo
 tar zxvf benchmark_models.tar.gz
 ```
 
-也可以选择下载单个模型直接测试（模型需要放入当前路径的 `benchmark_models` 文件夹）
+下载单个模型直接测试（模型需要放入当前路径的 `benchmark_models` 文件夹）
 
 | 说明            | 链接                                                         |
 | --------------- | ------------------------------------------------------------ |
@@ -102,32 +116,40 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
 ```
 4. 测试结束后，结果保存在当前目录下的result.txt文件中
 
-## 3. 完整实例 
+## 三. 完整实例 
 
-1. 将测试手机连接电脑，确保手机打开调试模式和文件传输，执行```adb devices```，可以看到连接的设备
+**连接手机**
 
-    ![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
+将测试手机连接电脑，确保手机打开调试模式和文件传输，执行```adb devices```，可以看到连接的设备
 
-2. 下载run_benchmark.sh
+![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
 
-    打开终端，执行如下命令
-    ```sh
-    wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
-    ```
-​    下载run_benchmark.sh脚本
-    ![image-4](https://user-images.githubusercontent.com/45189361/63652074-d9827600-c78e-11e9-9ea7-35408721cb26.png)
+**下载run_benchmark.sh**
 
-3. 执行run_benchmark.sh
+打开终端，执行如下命令
 
-    执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
-    ```sh
-    sh run_benchmark.sh
-    ```
+```sh
+wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
+```
 
-4. 测试需要一定时间，测试完毕后，可以在当前目录的result.txt文件查看到测试结果。
+下载run_benchmark.sh脚本
 
-    ![image-5](https://user-images.githubusercontent.com/45189361/63652075-dbe4d000-c78e-11e9-9cd5-30f1ea48ea02.png)
+![image-4](https://user-images.githubusercontent.com/45189361/63652074-d9827600-c78e-11e9-9ea7-35408721cb26.png)
 
-    下面是在华为Mate10（麒麟910 CPU）上的测试结果 
+**执行run_benchmark.sh**
 
-    ![image-6](https://user-images.githubusercontent.com/45189361/63652076-e010ed80-c78e-11e9-9c22-ddf6b4cf630e.png)
+执行如下命令，会自动下载模型文件（benchmark_models）和可执行文件（benchmark_bin_v8），然后测试所有模型在1、2和4线程的执行速度。
+
+```sh
+sh run_benchmark.sh
+```
+
+**查看测试结果**
+
+测试需要一定时间，测试完毕后，可以在当前目录的result.txt文件查看到测试结果。
+
+![image-5](https://user-images.githubusercontent.com/45189361/63652075-dbe4d000-c78e-11e9-9cd5-30f1ea48ea02.png)
+
+下面是在华为Mate10（麒麟910 CPU）上的测试结果 
+
+![image-6](https://user-images.githubusercontent.com/45189361/63652076-e010ed80-c78e-11e9-9c22-ddf6b4cf630e.png)

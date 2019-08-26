@@ -1,21 +1,21 @@
 <!--ts-->
-   * [一、环境准备](#一环境准备)
-      * [1、 Docker开发环境](#1-docker开发环境)
-         * [Docker简介](#docker简介)
-         * [准备Docker镜像](#准备docker镜像)
-            * [从Dockerhub直接拉取Docker镜像（推荐）](#从dockerhub直接拉取docker镜像推荐)
-            * [从DockFile编译出Docker镜像](#从dockfile编译出docker镜像)
-         * [创建Docker容器](#创建docker容器)
-         * [补充说明](#补充说明)
-      * [2、Linux 开发环境](#2linux-开发环境)
-         * [环境要求](#环境要求)
-         * [具体步骤](#具体步骤)
-   * [二、编译PaddleLite](#二编译paddlelite)
-      * [下载源代码](#下载源代码)
-      * [编译源代码](#编译源代码)
-      * [编译选项](#编译选项)
+* [一、环境准备](#一环境准备)
+  * [1、 Docker开发环境](#1-docker开发环境)
+     * [Docker简介](#docker简介)
+     * [准备Docker镜像](#准备docker镜像)
+        * [从Dockerhub直接拉取Docker镜像（推荐）](#从dockerhub直接拉取docker镜像推荐)
+        * [从DockFile编译出Docker镜像](#从dockfile编译出docker镜像)
+     * [创建Docker容器](#创建docker容器)
+     * [补充说明](#补充说明)
+  * [2、Linux 开发环境](#2linux-开发环境)
+     * [环境要求](#环境要求)
+     * [具体步骤](#具体步骤)
+* [二、编译PaddleLite](#二编译paddlelite)
+  * [下载源代码](#下载源代码)
+  * [编译源代码](#编译源代码)
+  * [编译选项](#编译选项)
 
-<!-- Added by: yanchunwei, at: Sun Aug 25 23:28:15 CST 2019 -->
+<!-- Added by: yanchunwei, at: Mon Aug 26 16:14:04 CST 2019 -->
 
 <!--te-->
 

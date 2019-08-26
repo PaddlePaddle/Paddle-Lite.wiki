@@ -226,7 +226,7 @@ cd Paddle-Lite
 
 在 `full_publish` 及 `test` 两种编译模式中，需要使用 `protobuf` 等第三方依赖 github repo，在国内网络下载速度可能比较慢。
 
-移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
+移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，默认编译方式会利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
 
 <img src="https://user-images.githubusercontent.com/328693/63671902-3e7faf80-c813-11e9-8522-9dd5dbe748ce.png"/>
 

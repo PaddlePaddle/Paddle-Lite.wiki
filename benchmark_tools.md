@@ -24,7 +24,7 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 
 安卓手机以开发者模式连接到电脑，输入``adb devices``命令可以查看当前连接到的设备
 
-![image-1](https://user-images.githubusercontent.com/45189361/63652069-beb00180-c78e-11e9-9391-8ce71c2f2ee8.png)
+![image-1](https://user-images.githubusercontent.com/52520497/63687477-5bc67500-c837-11e9-919d-0f667cdc5e81.png)
 
 **下载 `run_benchmark.sh` 脚本**
 
@@ -40,14 +40,10 @@ sh run_benchmark.sh
 
 `run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin_v7`和`benchmark_bin_v8` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
 
-`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`。
-测试过程结束截图。
+`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`，测试结束截图如下。
 
-![image-2](https://user-images.githubusercontent.com/45189361/63652071-d1c2d180-c78e-11e9-9742-7dd6317dc36f.png)
+![image-2](https://user-images.githubusercontent.com/52520497/63687628-a7791e80-c837-11e9-8bea-d28e02308d08.png)
 
-测试结果保存在当前目录下的 `result_armv7.txt` 和`result_armv8.txt`。
-
-![image-3](https://user-images.githubusercontent.com/45189361/63652072-d7201c00-c78e-11e9-8812-7f8f9e4ec3f6.png)
 
 ## 二. 逐步测试说明
 

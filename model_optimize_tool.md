@@ -26,9 +26,7 @@ chmod 777 model_optimize_tool
 ## 使用方法
 
 1. 准备需要优化的模型
-
 如果模型的权重全部保存到一个param文件中，则需要使用PaddlePaddle进行转换。
-
 ```
 import paddle.fluid as fluid
 import numpy as np
@@ -45,7 +43,6 @@ with fluid.program_guard(inference_program):
    fluid.io.save_inference_model(save_dir, feeded_var_names=feed_target_names, target_vars = fetch_targets, executor=exe)
 ```
 安装PaddlePaddle，使用上述脚本加载模型并保存。保存模型的每个权重是单独保存成一个一个的文件，如下。
-
 ![img_mobilenetv1_inference](./images/img_mobilenetv1_inference.png)
 
 2. 将model_optimize_tool和需要优化的模型文件push到手机端

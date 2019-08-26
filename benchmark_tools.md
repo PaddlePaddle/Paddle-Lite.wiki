@@ -49,12 +49,13 @@ sh run_benchmark.sh
 
 ### 1. benchmark可执行文件
 
-通过在Android手机上运行benchmark_bin文件可以测试PaddleLite的性能.benchmark_bin文件可以直接下载，也可以编译Lite源码得到。
+通过在Android手机上运行benchmark_bin文件可以测试PaddleLite的性能。benchmark_bin文件可以直接下载，也可以编译Lite源码得到。
 
-1. 直接下载 [benchmark_bin](https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8) 可执行文件
+1. 下载 [benchmark_bin_v7](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7) 和[benchmark_bin_v8](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8)可执行文件
 
 ```sh
-wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
+wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7
+wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ```
 
 2. 由源码编译出 `benchmark_bin` 文件
@@ -63,26 +64,28 @@ wget https://paddle-inference-dist.bj.bcebos.com/benchmark_bin_v8
 
     下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
+    **编译ARM-V7 benchmark_bin**
+    ```bash
+    ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv7" --arm_lang="gcc "  build_arm
+    ```
+
+    编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
+
     **编译ARM-V8 benchmark_bin**
     ```shell
     ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv8" --arm_lang="gcc "  build_arm
     ```
     编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
     
-    **编译ARM-V7 benchmark_bin**
-    ```bash
-    ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv7" --arm_lang="gcc "  build_arm
-    ```
-    编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
 ### 2. 下载模型
 
-PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
+PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
 
 下载所有model并解压
 
 ```bash
-wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/benchmark_models.tar.gz
+wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz
 tar zxvf benchmark_models.tar.gz
 ```
 
@@ -108,9 +111,14 @@ benchmark测试的执行脚本`benchmark.sh` 位于源码中的`/PaddleLite/lite
 
 3. 运行 benchmark.sh 脚本执行测试
 ```bash
-sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models
+sh benchmark.sh ./benchmark_bin_v7 ./benchmark_models result_armv7.txt
 ```
-4. 测试结束后，结果保存在当前目录下的result.txt文件中
+测试结束后，结果保存在当前目录下的result_armv7.txt文件中
+
+```bash
+sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models result_armv8.txt
+```
+测试结束后，结果保存在当前目录下的result_armv8.txt文件中
 
 ## 三. 完整实例 
 

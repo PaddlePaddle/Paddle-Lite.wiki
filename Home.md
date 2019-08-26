@@ -26,7 +26,7 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 - [通过 X2Paddle 支持 Caffe, TensorFlow 模型](x2paddle)
 - [模型量化](./model_quantization)
 - [支持Op列表](./support_operation_list)
-- [新增op方法](./add_new_operation)
+- [新增Op方法](./add_new_operation)
 - [测试工具](./debug_tools)
 - [调试方法](./debug_tools)
 - [使用华为NPU](./npu)

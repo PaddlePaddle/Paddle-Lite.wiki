@@ -161,6 +161,41 @@ cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 export NDK_ROOT=/opt/android-ndk-r17c
 ```
 
+### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
+
+#### 环境要求
+
+- gcc、git、make、curl、unzip
+- cmake（建议使用3.10或以上版本）
+- Android ndk (ndk18以下版本)
+
+#### 具体步骤
+
+1、安装基础软件
+
+```bash
+brew install curl gcc git make unzip
+```
+
+2、安装cmake（建议使用3.10或以上版本），例如：
+
+```bash
+brew install camke
+```
+3、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
+
+```bash
+cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
+cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
+```
+**如果已经有 NDK，可以跳过本步**
+
+4、在 .bashrc 或者 .bash_profile 中设置 NDK 环境变量，例如：
+
+```
+#export NDK_ROOT= user/path/to/android-ndk-r17c
+export NDK_ROOT=~/Library/android-ndk-r17c
+```
 
 ## 二、编译PaddleLite
 ### 下载源代码
@@ -175,7 +210,7 @@ cd Paddle-Lite
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static tiny_publish
 
 ```
-- 编译full publish so lib，这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
+- 编译full publish so lib（**mac os 下不支持**），这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
 ```bash
  ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 ```

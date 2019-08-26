@@ -29,7 +29,7 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 **下载 `run_benchmark.sh` 脚本**
 
 ```bash
-wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmark.sh
+https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 ```
 
 **执行 `run_benchmark.sh` 脚本**
@@ -38,14 +38,14 @@ wget https://paddle-inference-dist.bj.bcebos.com/LiteOptimizedModel/run_benchmar
 sh run_benchmark.sh
 ```
 
-`run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
+`run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin_v7`和`benchmark_bin_v8` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
 
-`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result.txt` 。
+`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`。
 测试过程结束截图。
 
 ![image-2](https://user-images.githubusercontent.com/45189361/63652071-d1c2d180-c78e-11e9-9742-7dd6317dc36f.png)
 
-测试结果保存在当前目录下的 result.txt 文件。
+测试结果保存在当前目录下的 `result_armv7.txt` 和`result_armv8.txt`。
 
 ![image-3](https://user-images.githubusercontent.com/45189361/63652072-d7201c00-c78e-11e9-8812-7f8f9e4ec3f6.png)
 

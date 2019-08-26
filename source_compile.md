@@ -42,7 +42,7 @@ docker pull paddlepaddle/paddle-lite:2.0.0_beta
 
 #### 从DockFile编译出Docker镜像
 
-如果不直接拉取Docker镜像，也可以下载源码编译出Docker镜像：
+如果不直接拉取Docker镜像，也可以从源码中的dockerfile编译出Docker镜像：
     
 ```
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
@@ -109,18 +109,19 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 1、安装基础软件
 
 ```
-apt-get install -y --no-install-recommends gcc g++ git make curl unzip python
+apt-get install -y --no-install-recommends gcc g++ git make curl python unzip
 ```
 
-2、安装cmake（建议使用3.10或以上版本）
+2、安装cmake（建议使用3.10或以上版本），例如：
 
 ```
-curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz
+curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     tar xzf cmake-3.10.3-Linux-x86_64.tar.gz && \
     mv cmake-3.10.3-Linux-x86_64 /opt/cmake-3.10 && \  
     ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
 ```
+补充说明：若第一次安装使用 `curl` 后运行出现证书问题： `curl error: Problem with the SSL CA cert (path access rights?)` 。则需要安装 `ca_cert`: `apt-get install ca-certificates`
 
 3、安装Java Environment
 
@@ -128,13 +129,20 @@ curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz
 apt-get install  default-jdk
 ```
 
-4、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，并设置NDK 环境变量，例如：
+4、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
 
 ```bash
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
+```
+
+5、在 .bashrc 或者 .bash_profile 中设置 NDK 环境变量，例如：
+
+```bash
+#export NDK_ROOT= user/path/to/android-ndk-r17c
 export NDK_ROOT=/opt/android-ndk-r17c
 ```
+
 
 # 二、编译PaddleLite
 ## 下载源代码

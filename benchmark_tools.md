@@ -29,7 +29,7 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 **下载 `run_benchmark.sh` 脚本**
 
 ```bash
-https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
+wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 ```
 
 **执行 `run_benchmark.sh` 脚本**

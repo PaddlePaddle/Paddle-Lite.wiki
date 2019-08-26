@@ -144,12 +144,12 @@ cd Paddle-Lite
 ```
 ## 编译源代码
 
-- 编译tiny publish so lib
+- 编译tiny publish so lib，这是手机端的部署库，体积小， **不依赖任何第三方库**
 ```bash
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static tiny_publish
 
 ```
-- 编译full publish so lib
+- 编译full publish so lib，这里是适用于多平台的部署库，体积会稍大
 ```bash
  ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 ```

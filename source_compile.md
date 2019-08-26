@@ -14,9 +14,10 @@
   * [二、编译PaddleLite](#二编译paddlelite)
      * [下载源代码](#下载源代码)
      * [编译源代码](#编译源代码)
+     * [加速第三方依赖repo的下载](#加速第三方依赖repo的下载)
      * [编译选项](#编译选项)
 
-<!-- Added by: yanchunwei, at: Mon Aug 26 16:15:35 CST 2019 -->
+<!-- Added by: yanchunwei, at: Mon Aug 26 16:22:26 CST 2019 -->
 
 <!--te-->
 
@@ -175,14 +176,20 @@ cd Paddle-Lite
 
 ![](https://user-images.githubusercontent.com/328693/63631178-65dd4d80-c656-11e9-804e-c091963f6dc0.png)
 
-**备注**
+### 加速第三方依赖repo的下载
 
-- 移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
-  - protobuf 等repo 比较庞大，可能在执行 `git submodule update --init --recursive` 命令时，下载会较慢，带来 hang 住的感觉
+在 `full_publish` 及 `test` 两种编译模式中，需要使用 `protobuf` 等第三方依赖 github repo，在国内网络下载速度可能比较慢。
+
+移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
+
 <img src="https://user-images.githubusercontent.com/328693/63671902-3e7faf80-c813-11e9-8522-9dd5dbe748ce.png"/>
 
-- 为了加速第三方 repo 的下载，目前最新的 `build.sh` 和 `ci_build.sh` 两个编译工具均支持从国内 CDN 下载
-  - 方法：clone 完 PaddleLite 代码后，手动删除 `third-party` 目录，比如
+  - 但 protobuf  等repo 比较庞大，可能在执行 `git submodule update --init --recursive` 命令时，下载比较慢，带来 hang 住的感觉
+
+
+为了加速第三方 repo 的下载，目前最新的 `build.sh` 和 `ci_build.sh` 两个编译工具均支持从国内 CDN 下载第三方的压缩包
+
+方法：clone 完 PaddleLite 代码后，手动删除 `third-party` 目录，比如
 
 ```bash
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
@@ -190,7 +197,7 @@ cd Paddle-Lite
 rm -rf third-party
 # 注意，此命令只作示范
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
-# 后续，会自动下载第三方压缩包，并解压开始相应编译
+# 后续，脚本会忽略 submodule，改为下载第三方压缩包，并解压开始相应编译
 ```
 效果：
 

@@ -40,9 +40,7 @@ sh run_benchmark.sh
 
 `run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin_v7`和`benchmark_bin_v8` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
 
-`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试，测试结束后测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`，在华为Mate10手机上测试结束如下图。
-
-![image-2](https://user-images.githubusercontent.com/52520497/63690635-cbd8f900-c83f-11e9-8338-7563738bcc68.png)
+`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试。测试结束后，测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`文件。
 
 ## 二. 逐步测试说明
 
@@ -86,14 +84,15 @@ wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 
 PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
 
-下载所有model并解压
+**下载所有model并解压**
 
 ```bash
 wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz
 tar zxvf benchmark_models.tar.gz
 ```
 
-下载单个模型直接测试（模型需要放入当前路径的 `benchmark_models` 文件夹）
+**下载单个模型直接测试**
+> 测试的时候，模型需要放入当前路径的 `benchmark_models` 文件夹
 
 | 说明            | 链接                                                         |
 | --------------- | ------------------------------------------------------------ |
@@ -109,20 +108,20 @@ benchmark测试的执行脚本`benchmark.sh` 位于源码中的`/PaddleLite/lite
 
 ### 4. 测试
 
-1. 手机以开发者模式连接电脑（电脑需要提前安装[adb](https://developer.android.com/studio/command-line/adb)）
+1. 手机以开发者模式连接电脑（电脑需要提前安装[adb](https://developer.android.com/studio/command-line/adb)）。
 
-2. 从终端进入benchmark.sh、可执行文件（benchmark_bin_v7、benchmark_bin_v8）和模型文件（benchmark_models）所在文件夹
+2. 从终端进入benchmark.sh、可执行文件（benchmark_bin_v7、benchmark_bin_v8）和模型文件（benchmark_models）所在文件夹。
 
 3. 运行 benchmark.sh 脚本执行测试
 ```bash
 sh benchmark.sh ./benchmark_bin_v7 ./benchmark_models result_armv7.txt
 ```
-测试结束后，结果保存在当前目录下的result_armv7.txt文件中
+测试结束后，结果保存在当前目录下的result_armv7.txt文件中。
 
 ```bash
 sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models result_armv8.txt
 ```
-测试结束后，结果保存在当前目录下的result_armv8.txt文件中
+测试结束后，结果保存在当前目录下的result_armv8.txt文件中。
 
 ## 三. 完整实例 
 
@@ -139,8 +138,6 @@ sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models result_armv8.txt
 ```sh
 wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 ```
-
-下载run_benchmark.sh脚本
 
 ![image](https://user-images.githubusercontent.com/52520497/63691998-48210b80-c843-11e9-906a-ab64abea8bd5.png)
 

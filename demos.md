@@ -198,11 +198,11 @@ Output[900]: 0.000586
 
 ```cpp
   #include <iostream>
-	#include <vector>        
-	#include "paddle_api.h"          
-	#include "paddle_use_kernels.h"  
-	#include "paddle_use_ops.h"      
-	#include "paddle_use_passes.h"   
+  #include <vector>        
+  #include "paddle_api.h"          
+  #include "paddle_use_kernels.h"  
+  #include "paddle_use_ops.h"      
+  #include "paddle_use_passes.h"   
 ```
 
 - 通过MobileConfig设置：模型文件位置（model_dir）、线程数（thread）和能耗模式( power mode )。输入数据（input），从 MobileConfig 创建 PaddlePredictor 并执行预测。
@@ -216,16 +216,16 @@ Output[900]: 0.000586
   /*power modes
         LITE_POWER_HIGH
         LITE_POWER_LOW 
- 			 	LITE_POWER_FULL
-  			LITE_POWER_NO_BIND
-  			LITE_POWER_RAND_HIGH
-  			LITE_POWER_RAND_LOW 
+ 	LITE_POWER_FULL
+  	LITE_POWER_NO_BIND
+  	LITE_POWER_RAND_HIGH
+  	LITE_POWER_RAND_LOW 
   */
   config.set_threads("num of threads");        //threads
 
   // 2. Create PaddlePredictor by MobileConfig
   std::shared_ptr<PaddlePredictor> predictor =
-      CreatePaddlePredictor<MobileConfig>(config);
+  CreatePaddlePredictor<MobileConfig>(config);
 
   // 3. Prepare input data
   std::unique_ptr<Tensor> input_tensor(std::move(predictor->GetInput(0)));
@@ -240,5 +240,5 @@ Output[900]: 0.000586
 
   // 5. Get output
   std::unique_ptr<const Tensor> output_tensor(
-      std::move(predictor->GetOutput(0)));
+  std::move(predictor->GetOutput(0)));
 ```

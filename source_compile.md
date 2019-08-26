@@ -170,6 +170,12 @@ cd Paddle-Lite
 
 ![](https://user-images.githubusercontent.com/328693/63631178-65dd4d80-c656-11e9-804e-c091963f6dc0.png)
 
+**备注**
+
+- 移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
+  - protobuf 等repo 比较庞大，可能在执行 `git submodule update --init --recursive` 命令时，下载会较慢，带来 hang 住的感觉
+- 为了加速第三方 repo 的下载，目前最新的 `build.sh` 和 `ci_build.sh` 两个工具均支持从国内 CDN 下载
+
 ## 编译选项
 编译脚本 `./lite/tools/build.sh` 参数说明
 

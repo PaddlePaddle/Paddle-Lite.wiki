@@ -1,4 +1,5 @@
 # Java Android Demo
+本节中，Java demo 完整代码位于 [demo/java](https://github.com/PaddlePaddle/Paddle-Lite/tree/develop/lite/demo/java) 。
 
 要编译和跑起Android demo 程序 PaddlePredictor，你需要准备：
 

@@ -99,9 +99,11 @@ time: xxx ms
 
 # C++ Demo
 
-1. 首先在PaddleLite的开发[Docker镜像](./source_compile)中，拉取最新PaddleLite代码，编译对应你手机架构的预测库， 下面我们以arm8 架构举例。进入paddlelite 目录，运行以下命令：
+## 编译
 
-```shell
+首先按照“ [PaddleLite 源码编译](https://github.com/PaddlePaddle/Paddle-Lite/wiki/source_compile)”准备Lite开发环境，之后拉取最新 [PaddleLite 源码](https://github.com/PaddlePaddle/Paddle-Lite)，编译出你手机架构对应的预测库。我们以 `armv8 ` 架构为例介绍编译过程：进入Paddle-Lite 目录，运行以下命令编译代码：
+
+```bash
 ./lite/tools/build.sh        \
     --arm_os=android         \
     --arm_abi=armv8          \
@@ -110,19 +112,29 @@ time: xxx ms
     full_publish
 ```
 
- 命令完成后查看要存在
+编译完成后 `./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/` 文件夹下包含：
 
-```shell
-./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/cxx/include
-./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/cxx/lib/libpaddle_api_full_bundled.a
-./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/cxx/lib/libpaddle_api_light_bundled.a
-./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/demo/cxx,其中包括{include  Makefile.def  mobile_full  mobile_light}
-./build.lite.android.armv8.gcc/inference_lite_lib.android.armv8/third_party/gflags
+```bash
+cxx/include/
+cxx/lib/libpaddle_api_full_bundled.a
+cxx/lib/libpaddle_api_light_bundled.a
+demo/cxx/  #其中包括{include  Makefile.def  mobile_light}
+third_party/gflags/
 ```
 
-2. 执行以下命令准备模拟器环境(若需在真机测试，将模拟器换成相应架构的真机环境即可)
+## 准备执行环境
+执行环境，可以直接使用安卓手机；如果没有手机，我们也提供了安卓模拟器的测试方式。
 
-```shell
+### 使用安卓手机
+将手机打开开发者模式，之后用USB连上电脑。
+
+在 `adb devices` 能够看到相应的设备。
+
+### 使用安卓模拟器
+
+运行下面指令可以分别创建armv8架构和armv7架构的安卓模拟器。若需在真机测试，将模拟器换成相应架构的真机环境即可。
+
+```bash
 # armv8
 adb kill-server
 adb devices | grep emulator | cut -f1 | while read line; do adb -s $line emu kill; done
@@ -131,7 +143,7 @@ echo -ne '\n' | ${ANDROID_HOME}/emulator/emulator -avd paddle-armv8 -noaudio -no
 sleep 1m
 ```
 
-```shell
+```bash
 # armv7
 adb kill-server
 adb devices | grep emulator | cut -f1 | while read line; do adb -s $line emu kill; done
@@ -140,9 +152,9 @@ echo -ne '\n' | ${ANDROID_HOME}/emulator/emulator -avd paddle-armv7 -noaudio -no
 sleep 1m
 ```
 
-3. 准备模型、编译并运行完整api的demo
+## 下载模型并运行示例
 
-```shell
+```bash
 cd inference_lite_lib.android.armv8/demo/cxx/mobile_full
 wget http://paddle-inference-dist.bj.bcebos.com/mobilenet_v1.tar.gz
 tar zxvf mobilenet_v1.tar.gz
@@ -152,10 +164,19 @@ adb -s emulator-5554 push mobilenetv1_full_api /data/local/tmp/
 adb -s emulator-5554 shell chmod +x /data/local/tmp/mobilenetv1_full_api
 adb -s emulator-5554 shell "/data/local/tmp/mobilenetv1_full_api --model_dir=/data/local/tmp/mobilenet_v1 --optimized_model_dir=/data/local/tmp/mobilenet_v1.opt"
 ```
+注：我们也提供了轻量级 API 的 demo，可以执行以下代码运行轻量级 API 示例。
 
-运行成功将在控制台输出预测结果的前10个类别的预测概率
+```bash
+cd ../mobile_light
+make
+adb -s emulator-5554 push mobilenetv1_light_api /data/local/tmp/
+adb -s emulator-5554 shell chmod +x /data/local/tmp/mobilenetv1_light_api
+adb -s emulator-5554 shell "/data/local/tmp/mobilenetv1_light_api --model_dir=/data/local/tmp/mobilenet_v1.opt --threads = 1 "
+```
+## Demo 程序运行结果
+Demo 运行成功后 ，将在控制台输出预测结果的前10个类别的预测概率：
 
-```shell
+```bash
 Output dim: 1000
 Output[0]: 0.000191
 Output[100]: 0.000160
@@ -169,14 +190,55 @@ Output[800]: 0.000202
 Output[900]: 0.000586
 ```
 
-4. 编译并运行轻量级api的demo
+## 如何在代码中使用 API
 
-```shell
-cd ../mobile_light
-make
-adb -s emulator-5554 push mobilenetv1_light_api /data/local/tmp/
-adb -s emulator-5554 shell chmod +x /data/local/tmp/mobilenetv1_light_api
-adb -s emulator-5554 shell "/data/local/tmp/mobilenetv1_light_api --model_dir=/data/local/tmp/mobilenet_v1.opt"
+在C++中使用PaddleLite API非常简单，不需要添加太多额外代码，具体步骤如下：
+
+- 加入头文件引用
+
+```cpp
+  #include <iostream>
+	#include <vector>        
+	#include "paddle_api.h"          
+	#include "paddle_use_kernels.h"  
+	#include "paddle_use_ops.h"      
+	#include "paddle_use_passes.h"   
 ```
 
-运行成功后将在控制台输出与步骤3类似结果
+- 通过MobileConfig设置：模型文件位置（model_dir）、线程数（thread）和能耗模式( power mode )。输入数据（input），从 MobileConfig 创建 PaddlePredictor 并执行预测。
+
+代码示例：
+```cpp
+  // 1. Set MobileConfig
+  MobileConfig config;
+  config.set_model_dir("path to your model directory");    //model dir
+  config.set_power_mode(LITE_POWER_HIGH);   //power mode
+  /*power modes
+        LITE_POWER_HIGH
+        LITE_POWER_LOW 
+ 			 	LITE_POWER_FULL
+  			LITE_POWER_NO_BIND
+  			LITE_POWER_RAND_HIGH
+  			LITE_POWER_RAND_LOW 
+  */
+  config.set_threads("num of threads");        //threads
+
+  // 2. Create PaddlePredictor by MobileConfig
+  std::shared_ptr<PaddlePredictor> predictor =
+      CreatePaddlePredictor<MobileConfig>(config);
+
+  // 3. Prepare input data
+  std::unique_ptr<Tensor> input_tensor(std::move(predictor->GetInput(0)));
+  input_tensor->Resize({1, 3, 224, 224});
+  auto* data = input_tensor->mutable_data<float>();
+  for (int i = 0; i < ShapeProduction(input_tensor->shape()); ++i) {
+    data[i] = 1;
+  }
+
+  // 4. Run predictor
+  predictor->Run();
+
+  // 5. Get output
+  std::unique_ptr<const Tensor> output_tensor(
+      std::move(predictor->GetOutput(0)));
+```

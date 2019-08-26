@@ -183,6 +183,9 @@ cd Paddle-Lite
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite
 rm -rf third-party
+# 注意，此命令只作示范
+./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
+# 后续，会自动下载第三方压缩包，并解压开始相应编译
 ```
 效果：
 

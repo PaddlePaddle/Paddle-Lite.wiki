@@ -13,8 +13,10 @@ Paddle Lite可以在线分析模型特点，在线编译并生成NPU所需要的
 
 例如：
 ```shell
-$ ./lite/tools/build_npu.sh --arm_os=$os --arm_abi=$abi --arm_lang=$lang build
+$ ./lite/tools/build_npu.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --ddk_root=/to/your/ddk_path build
 ```
+
+## 细节说明
 
 CMAKE编译选项：
 
@@ -49,15 +51,27 @@ Note： 当前仅支持armv8和gcc编译。
 把MobilenetV1的模型和参数push到指定的`working_dir`.
 
 ```shell
-working_dir=/data/local/tmp/
-model_name=mobilenet_v1
+
+working_dir=/data/local/tmp
+
+test_bin=test_npu_pass
+model_dir=mobilenet_v1 # as example
+repeats=10
+batch_size=1
+im_channel=3
+im_height=224
+im_width=224
+optimized_model="${model_dir}_opt"
+
 adb shell "mkdir -p ${working_dir}"
-adb push test_mobilenetv1 $working_dir/
-adb push $model_name $working_dir
+adb push $test_bin $working_dir/
+adb push $model_dir $working_dir
 adb push ai_ddk_lib/lib64/* $working_dir
-adb shell chmod +x "${working_dir}/test_mobilenetv1"
-adb shell "rm -rf ${working_dir}/${model_name}_opt"
-adb shell "cd ${working_dir} ; export LD_LIBRARY_PATH=./; ./test_mobilenetv1 --model_dir=${model_name} --optimized_model=${model_name}_opt --gtest_filter=MobileNetV1.test_npu"
+adb shell chmod +x "${working_dir}/${test_bin}"
+adb shell "rm -rf ${working_dir}/${optimized_model}"
+
+adb shell "cd ${working_dir} ; export LD_LIBRARY_PATH=./; ./${test_bin} --model_dir=${model_dir} --optimized_model=${optimized_model} --repeats=${repeats} --batch_size=${batch_size} --im_channel=${im_channel} --im_height=${im_height} --im_width=${im_width}"
+
 ```
 在华为810的机器上，由运行结果可知单侧通过并且预测速度为6ms左右。
 一般第一次的运行时间略长，可以重复多次得到稳定结果。
@@ -66,8 +80,7 @@ adb shell "cd ${working_dir} ; export LD_LIBRARY_PATH=./; ./test_mobilenetv1 --m
 
 在Lite中使用NPU非常简单，不需要添加太多额外代码。
 
-- 只需要在添加有效place的时候包括`Place{TARGET(kNPU), PRECISION(kFloat)}`
-- 在Build结束之后，填充一下输入数据的大小，然后在后面加上`predictor.GenNPURuntimeProgram();`即可。
+- 只需要在添加有效place的时候包括`Place{TARGET(kNPU), PRECISION(kFloat)}`即可。
 后续的运行和使用没有任何变化。
 
 Note：
@@ -76,6 +89,11 @@ Note：
 
 代码示例：
 ```cpp
+std::vector<Place> valid_places({Place{TARGET(kHost), PRECISION(kFloat)},
+                                   Place{TARGET(kARM), PRECISION(kFloat)}});
+// if want to use NPU
+valid_places.push_back(Place{TARGET(kNPU), PRECISION(kFloat)});
+
 DeviceInfo::Init();
 DeviceInfo::Global().SetRunMode(LITE_POWER_HIGH, FLAGS_threads);
 lite::Predictor predictor;
@@ -88,9 +106,6 @@ auto item_size = input_tensor->dims().production();
 for (int i = 0; i < item_size; i++) {
   data[i] = 1;
 }
-
-// Add only when use NPU
-predictor.GenNPURuntimeProgram();
 
 predictor.Run();
 ```

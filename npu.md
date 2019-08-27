@@ -1,14 +1,20 @@
 # Lite支持NPU在线编译
 
-Paddle Lite除了可以支持华为NPU离线模型，也是首个支持NPU在线模型的预测框架。
-
-Lite可以在线分析模型特点，在线编译并生成NPU所需要的IR并实时运行。
+Paddle Lite可以在线分析模型特点，在线编译并生成NPU所需要的IR并实时运行。
+是首个支持NPU在线模型的预测框架。
 
 也可以离线分析并调优模型后，保存离线模型，直接线上部署使用。
 
 # 编译
 
 只需要提前准备华为DKK库和Lite 代码。
+
+我们也提供了编译NPU的[脚本](https://github.com/PaddlePaddle/Paddle-Lite/blob/develop/lite/tools/build_npu.sh)可以直接使用。
+
+例如：
+```shell
+$ ./lite/tools/build_npu.sh --arm_os=$os --arm_abi=$abi --arm_lang=$lang build
+```
 
 CMAKE编译选项：
 

@@ -80,7 +80,8 @@ wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ./lite/tools/ci_build.sh  --arm_os="android" --arm_abi="armv8" --arm_lang="gcc "  build_arm
 ```
 编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
-    
+
+>注意：为了避免在docker内部访问不到手机的问题，建议编译得到benchmark_bin后退出到docker外面，并且将benchmark_bin文件拷贝到一个临时目录。然后在该临时目录下，按照下面步骤下载模型、拷贝脚本、测试。
 
 ### 2. 下载模型
 

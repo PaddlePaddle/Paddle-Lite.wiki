@@ -29,7 +29,7 @@ chmod 777 model_optimize_tool
 
 1、准备需要优化的fluid模型
 
-fluid模型有两种形式，combined形式（权重保存为一个一个单独的文件）和非combined形式（权重保存为一个param文件），model_optimize_tool支持对这两种形式的fluid模型进行直接优化。
+fluid模型有两种形式，combined形式（权重保存为一个param文件）和非combined形式（权重保存为一个一个单独的文件），model_optimize_tool支持对这两种形式的fluid模型进行直接优化。
 
 2、将model_optimize_tool和需要优化的模型文件push到手机端
 
@@ -50,16 +50,14 @@ model_optimize_tool使用说明：
 
 | 选项         | 说明 |
 | ------------------- | ------------------------------------------------------------ |
-| --model_dir         | 待优化的fluid模型（combined形式）的路径，其中包括网络结构文件和一个一个单独保存的权重文件。|
-| --model_file        | 待优化的fluid模型（非combined形式）的网络结构路径。 |
-| --param_file        | 待优化的fluid模型（非combined形式）的权重文件路径。 |
+| --model_dir         | 待优化的fluid模型（非combined形式）的路径，其中包括网络结构文件和一个一个单独保存的权重文件。|
+| --model_file        | 待优化的fluid模型（combined形式）的网络结构路径。 |
+| --param_file        | 待优化的fluid模型（combined形式）的权重文件路径。 |
 | --optimize_out_type | 输出模型类型，目前支持两种类型：protobuf和naive_buffer，其中naive_buffer是一种更轻量级的序列化/反序列化实现。若您需要在mobile端执行模型预测，请将此选项设置为naive_buffer。默认为protobuf。 |
 | --optimize_out      | 优化模型的输出路径。                                         |
 | --valid_targets     | 指定模型可执行的backend，目前可支持x86、arm、opencl，您可以同时指定多个backend(以空格分隔)，Model Optimize Tool将会自动选择最佳方式。默认为arm。 |
 | --prefer_int8_kernel | 是否启用int8量化模型，默认为false。                          |
 
-如果待优化的fluid模型是combined形式，请设置`--model_dir`，忽略`--model_file`和`--param_file`。
-
-如果待优化的fluid模型是非combined形式，请`--model_file`和`--param_file`，忽略设置`--model_dir`。
-
-优化后的模型包括__model__.nb和param.nb文件。
+* 如果待优化的fluid模型是非combined形式，请设置`--model_dir`，忽略`--model_file`和`--param_file`。
+* 如果待优化的fluid模型是combined形式，请设置`--model_file`和`--param_file`，忽略`--model_dir`。
+* 优化后的模型包括__model__.nb和param.nb文件。

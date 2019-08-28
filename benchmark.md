@@ -1,5 +1,7 @@
 # Benchmark
 
+可以参考[benchmark_tools](https://github.com/PaddlePaddle/Paddle-Lite/wiki/benchmark_tools)。
+
 ## 测试环境
 
 * 测试模型

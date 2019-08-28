@@ -81,11 +81,11 @@ wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ```
 编译完成后，有```/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin```
 
->注意：为了避免在docker内部访问不到手机的问题，建议编译得到benchmark_bin后退出到docker外面，并且将benchmark_bin文件拷贝到一个临时目录。然后在该临时目录下，按照下面步骤下载模型、拷贝脚本、测试。
+>**注意**：为了避免在docker内部访问不到手机的问题，建议编译得到benchmark_bin后退出到docker外面，并且将benchmark_bin文件拷贝到一个临时目录。然后在该临时目录下，按照下面步骤下载模型、拷贝脚本、测试。
 
 ### 2. 下载模型
 
-PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。可以下载并解压到本地。
+PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。上述模型都已经使用`model_optimize_tool`进行转化，而且Lite移动端只支持加载转化后的模型。如果需要测试其他模型，请先参考[模型转化方法](./model_optimize_tool.md)。
 
 **下载所有model并解压**
 
@@ -95,7 +95,6 @@ tar zxvf benchmark_models.tar.gz
 ```
 
 **下载单个模型直接测试**
->测试的时候，模型需要放入当前路径的 `benchmark_models` 文件夹
 
 | 说明            | 链接                                                         |
 | --------------- | ------------------------------------------------------------ |
@@ -104,6 +103,8 @@ tar zxvf benchmark_models.tar.gz
 | ShufflenetV2    | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/shufflenet_v2.tar.gz) |
 | Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/squeezenet_v11.tar.gz) |
 | Mnasnet         | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/mnasnet.tar.gz) |
+
+>测试的时候，模型需要放入当前路径的 `benchmark_models` 文件夹
 
 ### 3. benchmark.sh 脚本
 

@@ -4,6 +4,7 @@
 
 其中包含的 feature 为最小集合，按最终发布的版本为准。
 
+
 ## 2.0.0-beta1-prerelease
 
 预计发布 *2019-8-26 ~ 2days*
@@ -21,3 +22,7 @@
 - 增加分层编译来控制常用模型的部署库的大小，分两个模式 `basic`, `extra`；默认 `basic` 模式只发布核心的op 和kernel；将控制流相关的Op和kernel 折叠进 `extra` 按需编译
 - 增加 INT8 量化，从 PaddleSlim 训练到 PaddleLite 部署完整案例
 - 支持内存中加载模型，以支持 APP 的简易加密
+
+## 2.0.0-rc ?
+预计发布 *2019-9-16~7days*
+

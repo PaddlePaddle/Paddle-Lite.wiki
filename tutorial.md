@@ -7,7 +7,9 @@ Lite框架目前支持的模型结构为[PaddlePaddle](https://github.com/Paddle
 
 # 2. 模型优化
 
-Lite框架拥有强大的加速、优化策略及实现，其中包含诸如量化、子图融合、Kernel优选等等优化手段，为了方便您使用这些优化策略，我们提供了[Model Optimize Tool](./model_optimize_tool.md)帮助您轻松进行模型优化。优化后的模型更轻量级，耗费资源更少，并且执行速度也更快。
+Lite框架拥有强大的加速、优化策略及实现，其中包含诸如量化、子图融合、Kernel优选等等优化手段，为了方便您使用这些优化策略，我们提供了[Model Optimize Tool](./model_optimize_tool)帮助您轻松进行模型优化。优化后的模型更轻量级，耗费资源更少，并且执行速度也更快。
+
+Model Optimize Tool的详细介绍，请您参考 [模型优化方法](./model_optimize_tool) 。
 
 使用Model Optimize Tool，您只需执行以下代码：
 ## 1. Android
@@ -20,31 +22,32 @@ $ adb shell
 注意：如果系统不能识别adb命令，请参考https://developer.android.google.cn/studio/releases/platform-tools 安装适合PC机的Android SDK
 - 进入手机shell后，执行如下命令：
 
-```bash
-$ cd /data/local/tmp
-$ ./model_optimize_tool \
-    --model_dir=<you_model_dir> \
+```shell
+./model_optimize_tool \
+    --model_dir=<model_param_dir> \
+    --model_file=<model_path> \
+    --param_file=<param_path> \
     --optimize_out_type=(protobuf|naive_buffer) \
     --optimize_out=<output_optimize_model_dir> \
     --valid_targets=(arm|opencl|x86) \
-    --int8_mode=(ture|false)
+    --prefer_int8_kernel=(ture|false)
 ```
 
 ## 2. ARM Linux
 - 将build.lite.android.armv8.gcc/lite/api目录下的model_optimize_tool拷贝至ARM Linux设备的/home/[user]/目录下(例如采用scp方式)，然后在ARM Linux设备的/home/[user]/目录下直接执行如下命令：
 
-```bash
-$ ./model_optimize_tool \
-    --model_dir=<you_model_dir> \
+```shell
+./model_optimize_tool \
+    --model_dir=<model_param_dir> \
+    --model_file=<model_path> \
+    --param_file=<param_path> \
     --optimize_out_type=(protobuf|naive_buffer) \
     --optimize_out=<output_optimize_model_dir> \
     --valid_targets=(arm|opencl|x86) \
-    --int8_mode=(ture|false)
+    --prefer_int8_kernel=(ture|false)
 ```
 
-其中，model_dir为您输入的PaddlePaddle的模型路径，optimize_out为您希望的优化模型的输出路径。optimize_out_type则可以指定输出模型的序列化方式，其目前支持Protobuf与Naive Buffer两种方式，其中Naive Buffer是一种更轻量级的序列化/反序列化实现。如果你需要使用Lite在mobile端进行预测，那么您需要设置optimize_out_type=naive_buffer。
-
-Model Optimize Tool的详细介绍，请您参考 [模型优化方法](./model_optimize_tool) 。
+其中，optimize_out为您希望的优化模型的输出路径。optimize_out_type则可以指定输出模型的序列化方式，其目前支持Protobuf与Naive Buffer两种方式，其中Naive Buffer是一种更轻量级的序列化/反序列化实现。如果你需要使用Lite在mobile端进行预测，那么您需要设置optimize_out_type=naive_buffer。
 
 # 3. 使用Lite框架执行预测
 

@@ -85,7 +85,7 @@ wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 
 ### 2. 下载模型
 
-PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。上述模型都已经使用`model_optimize_tool`进行转化，而且Lite移动端只支持加载转化后的模型。如果需要测试其他模型，请先参考[模型转化方法](./model_optimize_tool.md)。
+PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。上述模型都已经使用`model_optimize_tool`进行转化，而且Lite移动端只支持加载转化后的模型。如果需要测试其他模型，请先参考[模型转化方法](./model_optimize_tool)。
 
 **下载所有model并解压**
 

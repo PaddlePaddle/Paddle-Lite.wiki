@@ -35,8 +35,6 @@ fluid模型有两种形式，combined形式（权重保存为一个param文件�
 
 3、使用model_optimize_tool对模型进行优化
 
-model_optimize_tool使用说明：
-
 ```shell
 ./model_optimize_tool \
     --model_dir=<model_param_dir> \

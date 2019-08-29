@@ -35,6 +35,7 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 
 ## 开发者文档
 - [开发须知](./for-developer)
+- [版本发布检查清单](./for-developer)
 
 
 ## FAQ

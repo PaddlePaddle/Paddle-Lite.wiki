@@ -23,9 +23,7 @@
 
 # 源码编译指南
 
-源码编译部分，Paddle-Lite 提供了一键编译安装工具 `lite/tools/build.sh` 用于编译移动端部署库。
-
-其有三种编译模式：
+Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` ，支持三种编译模式：
 
 - `tiny_publish` ：编译移动端部署 lib，不依赖任何第三方库（包括 protobuf）
 - `full_publish` ：编译离线模型转化工具在内的全量的库

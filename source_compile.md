@@ -25,7 +25,7 @@
 
 Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh`，编译流程如下：
 
-1. 准备环境（选择其一）：Docker交叉编译环境、Linux交叉编译环境
+1. 环境准备（选择其一）：Docker交叉编译环境、Linux交叉编译环境
 2. 编译：调用`build.sh`脚本一键编译
 
 ## 一、环境准备
@@ -181,7 +181,7 @@ git checkout <release-version-tag>
 | 编译模式 | 介绍 | 适用对象 |
 |:-------:|-----|:-------:|
 | tiny_publish | 编译移动端部署库，无第三方库依赖 | 用户 |
-| full_publish | 编译所有平台，（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
+| full_publish | 编译移动端部署库，有第三方依赖如protobuf、glags等，含有可将模型转换为无需protobuf依赖的naive buffer格式的工具，供tiny_publish库使用 | 用户 |
 | test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
 
 编译脚本`./lite/tools/build.sh`，追加参数说明：
@@ -197,7 +197,7 @@ git checkout <release-version-tag>
 
 ### 编译代码
 
-- 编译`tiny publish`动态库，手机端库，体积小，不依赖任何第三方库
+- 编译`tiny publish`动态库
 
 ```shell
 ./lite/tools/build.sh \
@@ -208,7 +208,7 @@ git checkout <release-version-tag>
   tiny_publish
 ```
 
-- 编译`full publish`动态库（**Mac OS下不支持**）：用于多平台部署库，体积较大，会编译离线模型转换工具，需依赖 gflags 等第三方库
+- 编译`full publish`动态库（**Mac OS下不支持**）
 
 ```shell
 ./lite/tools/build.sh \

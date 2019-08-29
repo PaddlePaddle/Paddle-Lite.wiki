@@ -149,7 +149,7 @@ brew install -y curl gcc git make unzip
 # 2. Install cmake 3.10 or above
 brew install -y cmake
 
-# 3. Download Android NDK for linux-x86_64: https://developer.android.com/ndk/downloads
+# 3. Download Android NDK for Mac: https://developer.android.com/ndk/downloads
 # Note: Skip this step if NDK installed
 cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip

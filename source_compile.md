@@ -30,7 +30,7 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 编译流程：
 
-1. 准备环境：Docker环境、Linux裸机环境
+1. 准备环境（选择其一）：Docker交叉编译环境、Linux交叉编译环境
 2. 编译：调用`build.sh`脚本一键编译
 
 ## 一、环境准备
@@ -102,7 +102,7 @@ docker rm <container-name>
 - gcc、g++、git、make、wget、python、adb
 - Java environment
 - cmake（建议使用3.10或以上版本）
-- Android ndk (ndk18以下版本)
+- Android  (ndk18以下版本)
 
 #### 具体步骤
 
@@ -124,8 +124,10 @@ wget -c https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
 
-# 4. Download Android NDK for linux-x86_64: https://developer.android.com/ndk/downloads
-# Note: Skip this step if NDK installed
+# 4. Download Android NDK for linux-x86_64
+#     Note: Skip this step if NDK installed
+#     recommand android-ndk-r17c-darwin-x86_64
+#     ref: https://developer.android.com/ndk/downloads
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 
@@ -153,8 +155,10 @@ brew install -y curl gcc git make unzip
 # 2. Install cmake 3.10 or above
 brew install -y cmake
 
-# 3. Download Android NDK for Mac: https://developer.android.com/ndk/downloads
-# Note: Skip this step if NDK installed
+# 3. Download Android NDK for Mac
+#     recommand android-ndk-r17c-darwin-x86_64
+#     ref: https://developer.android.com/ndk/downloads
+#     Note: Skip this step if NDK installed
 cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 
@@ -238,7 +242,7 @@ rm -rf third-party
 编译脚本 `./lite/tools/build.sh` 参数说明
 
 |   参数     |     介绍     |     值     |
-|----------|-------------|-------------|
+|-----------|-------------|-------------|
 | --arm_os   |必选，选择安装平台     | `android` |
 | --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
 | --arm_lang |必选，选择编译器 | `gcc`、`clang`|

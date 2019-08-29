@@ -154,7 +154,7 @@ brew install -y cmake
 #     recommand android-ndk-r17c-darwin-x86_64
 #     ref: https://developer.android.com/ndk/downloads
 #     Note: Skip this step if NDK installed
-cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
+cd ~/Document && wget -c https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 
 # 4. Add environment ${NDK_ROOT} to `~/.bash_profile` 

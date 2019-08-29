@@ -278,7 +278,7 @@ rm -rf third-party
   - `--arm_lang` ：选择编译器，可选```gcc```、```clang```，建议使用```gcc```
   - `--android_stl` ：可选```c++_static```(静态链接STL）, `c++_shared`(动态链接STL)
   - `--build_extra` ：是否编译控制流相关op,kernel，可选 `ON|OFF`
-  - target：可选以下三个值  
+  - target：可选，有下面三个值  
     - `tiny_publish` ：mobile 部署库，编译部署必须最小集合
     - `full_publish` ：编译适用于所有平台的部署库
     - `test`：单元测试（开发用）

@@ -28,19 +28,17 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 具体的编译流程包括：
 
-1. 准备环境，可以使用docker，或者使用 Linux 裸机
-2. 调用 `build.sh` 脚本一键编译
+1. 准备环境：Docker环境、Linux 裸机环境
+2. 编译：调用 `build.sh` 脚本一键编译
 
 ## 一、环境准备
 
-目前支持两种编译环境：
+目前支持两种编译的环境：
 
-1. 在docker虚拟机中编译；
-2. 在 Linux系统 （推荐 Ubuntu 16.04）的环境下编译。
+1. 在 Docker 容器；
+2. 在 Linux（推荐 Ubuntu 16.04）环境。
 
 ### 1、 Docker开发环境
-
-#### Docker简介
 
 [Docker](https://www.docker.com/) 是一个开源的应用容器引擎, 使用沙箱机制创建独立容器，方便运行不同程序。Docker初学者可以参考[Docker使用方法](https://thenewstack.io/docker-station-part-one-essential-docker-concepts-tools-terminology/)正确安装Docker。
 
@@ -74,7 +72,7 @@ docker run -it \
   paddlepaddle/paddle-lite /bin/bash
 ```
 
-该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的的`/Paddle-Lite`目录，并进入容器中。
+该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的`/Paddle-Lite`这个根目录下，并进入容器中。
 
 #### Docker常用命令补充
 

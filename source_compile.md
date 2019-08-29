@@ -129,6 +129,7 @@ cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 
 # 5. Add environment ${NDK_ROOT} to `~/.bashrc` 
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
@@ -141,31 +142,21 @@ echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
 
 #### 具体步骤
 
-1、安装基础软件
-
 ```bash
-brew install curl gcc git make unzip
-```
+# 1. Install basic software
+brew install -y curl gcc git make unzip
 
-2、安装cmake（建议使用3.10或以上版本），例如：
+# 2. Install cmake 3.10 or above
+brew install -y cmake
 
-```bash
-brew install cmake
-```
-
-3、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
-
-**如果已经有 NDK，可以跳过本步**
-
-```bash
+# 3. Download Android NDK for linux-x86_64: https://developer.android.com/ndk/downloads
+# Note: Skip this step if NDK installed
 cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
-```
 
-4、在 `~/.bash_profile` 中设置 NDK_ROOT 环境变量指向Android NDK，例如：
-
-```shell
+# 4. Add environment ${NDK_ROOT} to `~/.bash_profile` 
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bash_profile
+source ~/.bash_profile
 ```
 
 ## 二、编译PaddleLite

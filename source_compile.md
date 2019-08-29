@@ -182,7 +182,7 @@ git checkout <release-version-tag>
 |:-------:|-----|:-------:|
 | tiny_publish | 编译移动端部署库，无第三方库依赖 | 用户 |
 | full_publish | 编译移动端部署库，有第三方依赖如protobuf、glags等，含有可将模型转换为无需protobuf依赖的naive buffer格式的工具，供tiny_publish库使用 | 用户 |
-| test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
+| test | 编译指定`arm_os`、`arm_abi`下的移动端单元测试 | 框架开发者 |
 
 编译脚本`./lite/tools/build.sh`，追加参数说明：
 

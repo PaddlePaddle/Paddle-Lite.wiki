@@ -60,9 +60,9 @@ docker build -t paddlepaddle/paddle-lite .
 # 镜像编译成功后，可用`docker images`命令，看到`paddlepaddle/paddle-lite`镜像。
 ```
 
-#### 创建Docker容器
+#### 进入Docker容器
 
-在base_path目录，执行如下代码创建Docker容器并进入容器
+在拉取PaddleLite仓库代码的上层目录，执行如下代码，进入Docker容器：
 
 ```shell
 docker run -it \
@@ -72,7 +72,7 @@ docker run -it \
   paddlepaddle/paddle-lite /bin/bash
 ```
 
-该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的`/Paddle-Lite`这个根目录下，并进入容器中。
+该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的`/Paddle-Lite`这个根目录下，并进入容器中。至此，完成Docker环境的准备。
 
 #### Docker常用命令补充
 

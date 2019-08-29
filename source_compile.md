@@ -97,7 +97,7 @@ docker rm <container-name>
 
 #### 环境要求
 
-- gcc、g++、git、make、curl、python
+- gcc、g++、git、make、curl、python、adb
 - Java environment
 - cmake（建议使用3.10或以上版本）
 - Android ndk (ndk18以下版本)
@@ -112,7 +112,7 @@ docker rm <container-name>
 # 安装基础软件
 apt update
 apt-get install -y --no-install-recommends \
-  gcc g++ git make curl python unzip
+  gcc g++ git make curl python unzip adb
 
 # 准备Java环境
 apt-get install -y default-jdk

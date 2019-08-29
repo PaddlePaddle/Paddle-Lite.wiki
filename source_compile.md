@@ -23,7 +23,7 @@
 Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` ，支持三种编译模式：
 
 - `tiny_publish` ：编译移动端部署库，不依赖任何第三方库
-- `full_publish` ：编译离线模型转换工具（可将模型转换为protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库
+- `full_publish` ：编译离线模型转换工具（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库
 - `test` ：编译所有移动端的单元测试（包含`tiny_publish`与`full_publish`），适用于开发者
 
 编译流程：

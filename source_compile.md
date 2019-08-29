@@ -5,7 +5,7 @@
         * [Docker简介](#docker简介)
         * [准备Docker镜像](#准备docker镜像)
            * [从Dockerhub直接拉取Docker镜像（推荐）](#从dockerhub直接拉取docker镜像推荐)
-           * [从DockFile编译出Docker镜像](#从dockfile编译出docker镜像)
+           * [从DockerFile编译出Docker镜像](#从dockfile编译出docker镜像)
         * [创建Docker容器](#创建docker容器)
         * [补充说明](#补充说明)
      * [2、Linux 开发环境](#2linux-开发环境)
@@ -52,7 +52,7 @@
 
 ##### 从Dockerhub直接拉取Docker镜像（推荐）
 
-```
+```shell
 docker pull paddlepaddle/paddle-lite:2.0.0_beta
 ```
 
@@ -61,7 +61,7 @@ docker pull paddlepaddle/paddle-lite:2.0.0_beta
 
 如果不直接拉取Docker镜像，也可以从源码中的dockerfile编译出Docker镜像：
     
-```
+```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite/lite/tools
 mkdir mobile_image
@@ -77,7 +77,7 @@ docker build -t paddlepaddle/paddle-lite .
 
 在base_path目录，执行如下代码创建Docker容器并进入容器
 
-```
+```shell
 docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite /bin/bash
 ```
 容器被命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，上述命令自动进入容器中。
@@ -86,9 +86,10 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 
 * 当您需要第二次进入Docker容器中，使用如下命令：
 
-  ```SHELL
+  ```shell
   #启动之前的创建的容器
   docker start name_of_container
+
   #进入启动的容器
   docker attach name_of_container  
   ```
@@ -110,30 +111,30 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
   ```shell
   docker rm name_of_container
   ```
+
 ### 2、Linux 开发环境
+
 #### 环境要求
 
 - gcc、g++、git、make、curl、python
 - cmake（建议使用3.10或以上版本）
 - Java environment
-- Arm linux compile
 - Android ndk (ndk18以下版本)
 
 #### 具体步骤
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
 
-> **注意**：下列安装命令可能需要sudo，请自行添加并检查安装是否成功。
-
 1、安装基础软件
 
-```
-apt-get install -y --no-install-recommends gcc g++ git make curl python unzip
+```shell
+apt-get install -y --no-install-recommends \
+  gcc g++ git make curl python unzip
 ```
 
 2、安装cmake（建议使用3.10或以上版本），例如：
 
-```
+```shell
 curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     tar xzf cmake-3.10.3-Linux-x86_64.tar.gz && \
     mv cmake-3.10.3-Linux-x86_64 /opt/cmake-3.10 && \  
@@ -144,26 +145,24 @@ curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
 
 3、安装Java Environment
 
-```
-apt-get install  default-jdk
+```shell
+apt-get install -y default-jdk
 ```
 
-4、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
+4、下载[linux-x86_64环境下的Android NDK](https://developer.android.com/ndk/downloads/)：
 
-```bash
+**如果已经有 NDK，可以跳过本步**
+
+```shell
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 ```
-**如果已经有 NDK，可以跳过本步**
 
-5、在 .bashrc 或者 .bash_profile 中设置 NDK 环境变量，例如：
+5、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径，例如：
 
-```bash
-#export NDK_ROOT= user/path/to/android-ndk-r17c
-export NDK_ROOT=/opt/android-ndk-r17c
+```shell
+echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
 ```
-
-设置环境变量后，执行```source path_to_bashrc_or_bash_profile```使其生效。
 
 ### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
 
@@ -184,7 +183,7 @@ brew install curl gcc git make unzip
 2、安装cmake（建议使用3.10或以上版本），例如：
 
 ```bash
-brew install camke
+brew install cmake
 ```
 3、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
 
@@ -194,29 +193,42 @@ cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 ```
 **如果已经有 NDK，可以跳过本步**
 
-4、在 .bashrc 或者 .bash_profile 中设置 NDK 环境变量，例如：
+4、在 `~/.bash_profile` 中设置 NDK_ROOT 环境变量指向Android NDK，例如：
 
-```
-#export NDK_ROOT= user/path/to/android-ndk-r17c
-export NDK_ROOT=~/Library/android-ndk-r17c
+```shell
+echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bash_profile
 ```
 
 ## 二、编译PaddleLite
+
 ### 下载源代码
-```bash
+
+```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite
 ```
 ### 编译源代码
 
 - 编译tiny publish so lib，这是手机端的部署库，体积小， **不依赖任何第三方库**
-```bash
-./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static tiny_publish
 
-```
-- 编译full publish so lib（**mac os 下不支持**），这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
 ```bash
- ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
+./lite/tools/build.sh \
+  --arm_os=android \
+  --arm_abi=armv8 \
+  --arm_lang=gcc \
+  --android_stl=c++_static \
+  tiny_publish
+```
+
+- 编译full publish so lib（**mac os 下不支持**），这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
+
+```shell
+./lite/tools/build.sh \
+  --arm_os=android \
+  --arm_abi=armv8 \
+  --arm_lang=gcc \
+  --android_stl=c++_static \
+  full_publish
 ```
 
 编译最终产物位于 `build.lite.xxx.xxx.xxx` 下的 `inference_lite_lib.xxx.xxx` ，比如 android 下 armv7 的产物位于
@@ -249,6 +261,7 @@ rm -rf third-party
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 # 后续，脚本会忽略 submodule，改为下载第三方压缩包，并解压开始相应编译
 ```
+
 效果：
 
 <img src="https://user-images.githubusercontent.com/328693/63672028-9a4a3880-c813-11e9-994f-4e8b78883971.png"/>

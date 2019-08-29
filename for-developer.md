@@ -7,6 +7,3 @@
 需要在 commit message 里加上 `test=develop` 才能触发 CI
 
 # 版本发布检查清单
-
-- 更新文档
-  - [编译](./source_compile)部分git clone的release-tag

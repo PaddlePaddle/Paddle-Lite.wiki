@@ -128,6 +128,7 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 1、安装基础软件
 
 ```shell
+apt update
 apt-get install -y --no-install-recommends \
   gcc g++ git make curl python unzip
 ```
@@ -141,6 +142,7 @@ curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
 ```
+
 补充说明：若第一次安装使用 `curl` 后运行出现证书问题： `curl error: Problem with the SSL CA cert (path access rights?)` 。则需要安装 `ca_cert`: `apt-get install ca-certificates`
 
 3、安装Java Environment
@@ -158,7 +160,7 @@ cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-lin
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 ```
 
-5、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径，例如：
+5、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
 
 ```shell
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
@@ -185,13 +187,15 @@ brew install curl gcc git make unzip
 ```bash
 brew install cmake
 ```
+
 3、在`https://developer.android.com/ndk/downloads/`地址下载安装NDK，例如：
+
+**如果已经有 NDK，可以跳过本步**
 
 ```bash
 cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 ```
-**如果已经有 NDK，可以跳过本步**
 
 4、在 `~/.bash_profile` 中设置 NDK_ROOT 环境变量指向Android NDK，例如：
 

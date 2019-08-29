@@ -4,7 +4,7 @@
      * [1、 Docker开发环境](#1-docker开发环境)
         * [准备Docker镜像](#准备docker镜像)
         * [创建Docker容器](#创建docker容器)
-        * [常用Docker命令](#补充说明)
+        * [常用Docker命令](#Docker常用命令)
      * [2、Linux 开发环境](#2linux-开发环境)
         * [环境要求](#环境要求)
         * [具体步骤](#具体步骤)
@@ -35,7 +35,7 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 目前支持两种编译的环境：
 
-1. 在 Docker 容器；
+1. Docker 容器环境；
 2. 在 Linux（推荐 Ubuntu 16.04）环境。
 
 ### 1、 Docker开发环境
@@ -74,7 +74,7 @@ docker run -it \
 
 该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的`/Paddle-Lite`这个根目录下，并进入容器中。至此，完成Docker环境的准备。
 
-#### Docker常用命令补充
+#### Docker常用命令
 
 ```shell
 # 启动停止的容器

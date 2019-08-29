@@ -239,6 +239,8 @@ git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite
 git checkout <release-version-tag>
 rm -rf third-party
+
+./lite/tools/buid.sh ... # 相关命令参数，就可以开始编译
 ```
 
 之后再根据本文档，进行后续编译时，便会忽略第三方依赖对应的`submodule`，改为下载第三方压缩包。

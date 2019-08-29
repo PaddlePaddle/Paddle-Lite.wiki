@@ -24,7 +24,7 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 - `tiny_publish` ：编译移动端部署 lib，不依赖任何第三方库（包括 protobuf）
 - `full_publish` ：编译离线模型转化工具在内的全量的库
-- `test` ：编译所有移动端的单元测试，适用于开发者
+- `test` ：编译所有移动端的单元测试（包含`tiny_publish`与`full_publish`），适用于开发者
 
 具体的编译流程包括：
 

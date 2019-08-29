@@ -48,28 +48,24 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
 
-##### 从Dockerhub直接拉取Docker镜像（推荐）
+##### 准备Docker镜像
+
+
+有两种方式，推荐从Dockerhub直接拉取Docker镜像
 
 ```shell
+# 方式一：从Dockerhub直接拉取Docker镜像
 docker pull paddlepaddle/paddle-lite:2.0.0_beta
-```
 
-
-##### 从DockFile编译出Docker镜像
-
-如果不直接拉取Docker镜像，也可以从源码中的dockerfile编译出Docker镜像：
-    
-```shell
+# 方式二：本地编译Docker镜像
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite/lite/tools
 mkdir mobile_image
 cp Dockerfile.mobile mobile_image/Dockerfile
 cd mobile_image
 docker build -t paddlepaddle/paddle-lite .
+# 镜像编译成功后，可用`docker images`命令，看到`paddlepaddle/paddle-lite`镜像。
 ```
-
-镜像准备成功后可以使用```docker images```命令可以看到新增的```paddlepaddle/paddle-lite```镜像。
-
 
 #### 创建Docker容器
 
@@ -78,37 +74,26 @@ docker build -t paddlepaddle/paddle-lite .
 ```shell
 docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite /bin/bash
 ```
-容器被命名为paddlelite_docker，将当前目录下的Paddle-Lite挂在到容器的/Paddle-Lite目录，上述命令自动进入容器中。
+容器被命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂在到容器的`/Paddle-Lite`目录，上述命令自动进入容器中。
 
-#### 补充说明
+#### Docker常用命令补充
 
-* 当您需要第二次进入Docker容器中，使用如下命令：
+```shell
+# 启动停止的容器
+docker start <container-name>
 
-  ```shell
-  #启动之前的创建的容器
-  docker start name_of_container
+# 从shell进入已启动的容器
+docker attach <container-name>
 
-  #进入启动的容器
-  docker attach name_of_container  
-  ```
+# 停止正在运行的Docker容器
+docker stop <container-name>
 
-* 当您需要停止正在运行的Docker容器，使用如下命令：
+# 重新启动正在运行的Docker容器
+docker restart <container-name>
 
-  ```shell
-  docker stop name_of_container
-  ```
-
-* 当您需要重新启动正在运行的Docker容器，使用如下命令：
-
-  ```shell
-  docker restart name_of_container
-  ```
-
-* 当您需要删除不需要的Docker容器，可以通过下面命令删除已停止的容器
-
-  ```shell
-  docker rm name_of_container
-  ```
+# 删除Docker容器
+docker rm <container-name>
+```
 
 ### 2、Linux 开发环境
 

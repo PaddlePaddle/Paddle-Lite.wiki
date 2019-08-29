@@ -10,7 +10,7 @@
         * [具体步骤](#具体步骤)
   * [二、编译PaddleLite](#二编译paddlelite)
      * [下载代码](#下载代码)
-     * [编译模式与编译选项](#编译模式与编译选项)
+     * [编译模式与参数](#编译模式与参数)
      * [加速第三方依赖库的下载](#加速第三方依赖库的下载)
 
 <!-- Added by: yanchunwei, at: Mon Aug 26 16:22:26 CST 2019 -->
@@ -170,7 +170,7 @@ cd Paddle-Lite
 git checkout <release-version-tag>
 ```
 
-### 编译模式与编译选项
+### 编译模式与参数
 
 编译脚本`./lite/tools/build.sh`，支持三种编译模式：
 
@@ -191,7 +191,7 @@ git checkout <release-version-tag>
 | target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
 | --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
 
-### 编译源代码
+### 编译代码
 
 - 编译`tiny publish`动态库，手机端库，体积小，不依赖任何第三方库
 

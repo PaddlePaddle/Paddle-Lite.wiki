@@ -180,7 +180,7 @@ git checkout <release-version-tag>
 
 | 编译模式 | 介绍 | 适用对象 |
 |:-------:|-----|:-------:|
-| tiny_publish | 编译移动端部署库，不依赖任何第三方库 | 用户 |
+| tiny_publish | 编译移动端部署库，无第三方库依赖 | 用户 |
 | full_publish | 编译所有平台，（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
 | test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
 

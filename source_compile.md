@@ -139,7 +139,7 @@ cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-lin
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 ```
 
-4、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
+4、在 `~/.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
 
 ```shell
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc

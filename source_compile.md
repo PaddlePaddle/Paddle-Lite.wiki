@@ -25,7 +25,7 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 | 编译模式 | 介绍 | 适用对象 |
 |:-------:|-----|:-------:|
 | tiny_publish | 编译移动端部署库，不依赖任何第三方库 | 用户 |
-| full_publish | 编译离线模型转换工具（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
+| full_publish | 编译所有平台，（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
 | test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
 
 编译流程：
@@ -237,12 +237,11 @@ rm -rf third-party
 
 编译脚本 `./lite/tools/build.sh` 参数说明
 
-  - `--arm_os` ：选择安装平台，可选```android```
-  - `--arm_abi` ：选择编译的arm版本，可选```armv8```、```armv7```
-  - `--arm_lang` ：选择编译器，可选```gcc```、```clang```，建议使用```gcc```
-  - `--android_stl` ：可选```c++_static```(静态链接STL）, `c++_shared`(动态链接STL)
-  - `--build_extra` ：是否编译控制流相关op,kernel，可选 `ON|OFF`
-  - target：可选，有下面三个值  
-    - `tiny_publish` ：mobile 部署库，编译部署必须最小集合
-    - `full_publish` ：编译适用于所有平台的部署库
-    - `test`：单元测试（开发用）
+|   参数     |     介绍     |     值     |
+|:---------:|-------------|-------------|
+| --arm_os  |必选，选择安装平台     | `android` |
+| --arm_abi |必选，选择编译的arm版本| 可选`armv8`、`armv7`|
+| --arm_lang|必选，选择编译器 | `gcc`、`clang`|
+| --android_stl|必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
+| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
+| --build_extra|可选，是否编译控制流相关op、kernel | `ON`、`OFF`|

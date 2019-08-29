@@ -132,6 +132,8 @@ echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
 source ~/.bashrc
 ```
 
+至此，完成 Linux 交叉编译环境的准备。
+
 ### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
 
 #### 交叉编译环境要求
@@ -159,6 +161,8 @@ echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
+至此，完成 Mac 交叉编译环境的准备。
+
 ## 二、编译PaddleLite
 
 ### 下载源代码
@@ -169,9 +173,9 @@ cd Paddle-Lite
 ```
 ### 编译源代码
 
-- 编译tiny publish so lib，这是手机端的部署库，体积小， **不依赖任何第三方库**
+- 编译tiny publish so lib，手机端库，体积小，不依赖任何第三方库
 
-```bash
+```shell
 ./lite/tools/build.sh \
   --arm_os=android \
   --arm_abi=armv8 \
@@ -180,7 +184,7 @@ cd Paddle-Lite
   tiny_publish
 ```
 
-- 编译full publish so lib（**mac os 下不支持**），这里是适用于多平台的部署库，体积会稍大，里面会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
+- 编译full publish so lib（**mac os 下不支持**）：用于多平台部署库，体积较大，会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
 
 ```shell
 ./lite/tools/build.sh \
@@ -217,6 +221,7 @@ cd Paddle-Lite
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite
 rm -rf third-party
+
 # 注意，此命令只作示范
 ./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
 # 后续，脚本会忽略 submodule，改为下载第三方压缩包，并解压开始相应编译
@@ -227,6 +232,7 @@ rm -rf third-party
 <img src="https://user-images.githubusercontent.com/328693/63672028-9a4a3880-c813-11e9-994f-4e8b78883971.png"/>
 
 ### 编译选项
+
 编译脚本 `./lite/tools/build.sh` 参数说明
 
   - `--arm_os` ：选择安装平台，可选```android```

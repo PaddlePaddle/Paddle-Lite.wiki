@@ -95,7 +95,7 @@ docker rm <container-name>
 
 ### 2、Linux 开发环境
 
-#### 环境要求
+#### 交叉编译环境要求
 
 - gcc、g++、git、make、wget、python、adb
 - Java environment
@@ -106,46 +106,34 @@ docker rm <container-name>
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
 
-1、安装基础软件和准备Java环境
-
 ```shell
-# prepare basic
+# 1. Install basic software
 apt update
 apt-get install -y --no-install-recommends \
   gcc g++ git make wget python unzip adb
 
-# prepare Java env.
+# 2. Prepare Java env.
 apt-get install -y default-jdk
-```
 
-2、安装cmake（建议使用3.10或以上版本），例如：
-
-```shell
+# 3. Install cmake 3.10 or above
 wget -c https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     tar xzf cmake-3.10.3-Linux-x86_64.tar.gz && \
     mv cmake-3.10.3-Linux-x86_64 /opt/cmake-3.10 && \  
     ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
-```
 
-3、下载[linux-x86_64环境下的Android NDK](https://developer.android.com/ndk/downloads/)：
-
-**如果已经有 NDK，可以跳过本步**
-
-```shell
+# 4. Download Android NDK for linux-x86_64: https://developer.android.com/ndk/downloads
+# Note: Skip if NDK installed
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
-```
 
-4、在 `~/.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
-
-```shell
+# 5. Add environment ${NDK_ROOT} to `~/.bashrc` 
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
 ```
 
 ### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
 
-#### 环境要求
+#### 交叉编译环境要求
 
 - gcc、git、make、curl、unzip
 - cmake（建议使用3.10或以上版本）

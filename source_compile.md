@@ -238,10 +238,10 @@ rm -rf third-party
 编译脚本 `./lite/tools/build.sh` 参数说明
 
 |   参数     |     介绍     |     值     |
-|:---------:|-------------|-------------|
-| --arm_os  |必选，选择安装平台     | `android` |
-| --arm_abi |必选，选择编译的arm版本| 可选`armv8`、`armv7`|
-| --arm_lang|必选，选择编译器 | `gcc`、`clang`|
-| --android_stl|必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
+|----------|-------------|-------------|
+| --arm_os   |必选，选择安装平台     | `android` |
+| --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
+| --arm_lang |必选，选择编译器 | `gcc`、`clang`|
+| --android_stl |必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
 | target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
-| --build_extra|可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
+| --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|

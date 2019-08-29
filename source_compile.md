@@ -30,7 +30,7 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh`�
 目前支持两种编译的环境：
 
 1. Docker 容器环境；
-2. 在 Linux（推荐 Ubuntu 16.04）环境。
+2. Linux（推荐 Ubuntu 16.04）环境。
 
 ### 1、 Docker开发环境
 
@@ -163,7 +163,7 @@ source ~/.bash_profile
 
 ## 二、编译PaddleLite
 
-### 下载源代码
+### 下载代码
 
 ```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
@@ -194,7 +194,7 @@ git checkout <release-version-tag>
 
 ### 编译源代码
 
-- 编译tiny publish so lib，手机端库，体积小，不依赖任何第三方库
+- 编译`tiny publish`动态库，手机端库，体积小，不依赖任何第三方库
 
 ```shell
 ./lite/tools/build.sh \
@@ -205,7 +205,7 @@ git checkout <release-version-tag>
   tiny_publish
 ```
 
-- 编译full publish so lib（**mac os 下不支持**）：用于多平台部署库，体积较大，会编译离线模型转换工具，这个需要依赖 gflags 等第三方库
+- 编译`full publish`动态库（**Mac OS下不支持**）：用于多平台部署库，体积较大，会编译离线模型转换工具，需依赖 gflags 等第三方库
 
 ```shell
 ./lite/tools/build.sh \
@@ -216,40 +216,26 @@ git checkout <release-version-tag>
   full_publish
 ```
 
-编译最终产物位于 `build.lite.xxx.xxx.xxx` 下的 `inference_lite_lib.xxx.xxx` ，比如 android 下 armv7 的产物位于
+编译最终产物位于 `build.lite.xxx.xxx.xxx` 下的 `inference_lite_lib.xxx.xxx` ，如 Android 下 ARMv7 的产物位于
 ![](https://user-images.githubusercontent.com/328693/63631174-5c53e580-c656-11e9-8726-d8cf7500a7f2.png)
 
 相应的内容（可能）如下
 
 ![](https://user-images.githubusercontent.com/328693/63631178-65dd4d80-c656-11e9-804e-c091963f6dc0.png)
 
-### 加速第三方依赖repo的下载
+### 加速第三方依赖库的下载
 
-在 `full_publish` 及 `test` 两种编译模式中，需要使用 `protobuf` 等第三方依赖 github repo，在国内网络下载速度可能比较慢。
+移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，默认编译过程中，会利用`git submodule update --init --recursive`链上相关的第三方依赖的仓库。
 
-移动端相关编译所需的第三方库均位于 `<PaddleLite>/third-party` 目录下，默认编译方式会利用 `git submodule` 链上相关的 `protobuf` 等第三方 github repo
+为加速`full_publish`、`test`编译模式中对`protobuf`等第三方依赖的下载，`build.sh` 和 `ci_build.sh`支持了从国内 CDN 下载第三方依赖的压缩包。
 
-<img src="https://user-images.githubusercontent.com/328693/63671902-3e7faf80-c813-11e9-8522-9dd5dbe748ce.png"/>
+使用方法：`git clone`完`Paddle-Lite`仓库代码后，手动删除本地仓库根目录下的`third-party`目录：
 
-  - 但 protobuf  等repo 比较庞大，可能在执行 `git submodule update --init --recursive` 命令时，下载比较慢，带来 hang 住的感觉
-
-
-为了加速第三方 repo 的下载，目前最新的 `build.sh` 和 `ci_build.sh` 两个编译工具均支持从国内 CDN 下载第三方的压缩包
-
-方法：clone 完 PaddleLite 代码后，手动删除 `third-party` 目录，比如
-
-```bash
+```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
+git checkout <release-version-tag>
 cd Paddle-Lite
 rm -rf third-party
-
-# 注意，此命令只作示范
-./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
-# 后续，脚本会忽略 submodule，改为下载第三方压缩包，并解压开始相应编译
 ```
 
-效果：
-
-<img src="https://user-images.githubusercontent.com/328693/63672028-9a4a3880-c813-11e9-994f-4e8b78883971.png"/>
-
-
+之后再根据本文档，进行后续编译时，便会忽略第三方依赖对应的`submodule`，改为下载第三方压缩包。

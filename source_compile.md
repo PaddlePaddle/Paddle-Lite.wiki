@@ -123,6 +123,8 @@ docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=h
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
 
+> **注意**：下列安装命令可能需要sudo，请自行添加并检查安装是否成功。
+
 1、安装基础软件
 
 ```
@@ -160,6 +162,8 @@ cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 #export NDK_ROOT= user/path/to/android-ndk-r17c
 export NDK_ROOT=/opt/android-ndk-r17c
 ```
+
+设置环境变量后，执行```source path_to_bashrc_or_bash_profile```使其生效。
 
 ### 3、Mac OS 开发环境（只支持 tiny publish 编译 ）
 

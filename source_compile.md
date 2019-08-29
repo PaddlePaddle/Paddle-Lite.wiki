@@ -97,7 +97,7 @@ docker rm <container-name>
 - gcc、g++、git、make、wget、python、adb
 - Java environment
 - cmake（建议使用3.10或以上版本）
-- Android  (ndk18以下版本)
+- Android NDK (建议ndk-r17c)
 
 #### 具体步骤
 
@@ -139,7 +139,7 @@ source ~/.bashrc
 
 - gcc、git、make、curl、unzip
 - cmake（建议使用3.10或以上版本）
-- Android ndk (ndk18以下版本)
+- Android NDK (建议ndk-r17c)
 
 #### 具体步骤
 

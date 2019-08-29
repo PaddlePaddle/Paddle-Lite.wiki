@@ -29,7 +29,7 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 **2.下载 `run_benchmark.sh` 脚本**
 
 ```bash
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 ```
 
 **3.执行 `run_benchmark.sh` 脚本**
@@ -54,12 +54,12 @@ sh run_benchmark.sh
 
 下载ARM-V7 benchmark_bin
 ```bash
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7
 ```
 
 下载ARM-V8 benchmark_bin
 ```bash
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ```
 
 **由源码编译出 `benchmark_bin` 文件**

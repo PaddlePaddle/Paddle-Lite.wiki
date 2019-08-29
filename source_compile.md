@@ -97,7 +97,7 @@ docker rm <container-name>
 
 #### 环境要求
 
-- gcc、g++、git、make、curl、python、adb
+- gcc、g++、git、make、wget、python、adb
 - Java environment
 - cmake（建议使用3.10或以上版本）
 - Android ndk (ndk18以下版本)
@@ -109,26 +109,24 @@ docker rm <container-name>
 1、安装基础软件和准备Java环境
 
 ```shell
-# 安装基础软件
+# prepare basic
 apt update
 apt-get install -y --no-install-recommends \
-  gcc g++ git make curl python unzip adb
+  gcc g++ git make wget python unzip adb
 
-# 准备Java环境
+# prepare Java env.
 apt-get install -y default-jdk
 ```
 
 2、安装cmake（建议使用3.10或以上版本），例如：
 
 ```shell
-curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
+wget -c https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     tar xzf cmake-3.10.3-Linux-x86_64.tar.gz && \
     mv cmake-3.10.3-Linux-x86_64 /opt/cmake-3.10 && \  
     ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
 ```
-
-补充说明：若第一次安装使用 `curl` 后运行出现证书问题： `curl error: Problem with the SSL CA cert (path access rights?)` 。则需要安装 `ca_cert`: `apt-get install ca-certificates`
 
 3、下载[linux-x86_64环境下的Android NDK](https://developer.android.com/ndk/downloads/)：
 

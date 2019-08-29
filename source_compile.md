@@ -123,7 +123,7 @@ wget -c https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
     ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
 
 # 4. Download Android NDK for linux-x86_64: https://developer.android.com/ndk/downloads
-# Note: Skip if NDK installed
+# Note: Skip this step if NDK installed
 cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 

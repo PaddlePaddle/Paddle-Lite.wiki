@@ -236,8 +236,8 @@ git checkout <release-version-tag>
 
 ```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
-git checkout <release-version-tag>
 cd Paddle-Lite
+git checkout <release-version-tag>
 rm -rf third-party
 ```
 

@@ -33,7 +33,10 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 ## 一、环境准备
 
-目前支持两种编译环境，一种是在docker虚拟机中编译，另外一种是直接在 Linux系统 （推荐 Ubuntu 16.04）的环境下编译。
+目前支持两种编译环境：
+
+1. 在docker虚拟机中编译；
+2. 在 Linux系统 （推荐 Ubuntu 16.04）的环境下编译。
 
 ### 1、 Docker开发环境
 
@@ -43,18 +46,13 @@ Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` 
 
 #### 准备Docker镜像
 
-可以选择拉取Docker镜像到本地，也可以选择从本地编译出docker镜像
-
-##### 准备Docker镜像
-
-
-有两种方式，推荐从Dockerhub直接拉取Docker镜像
+有两种方式准备Docker镜像，推荐方式一：从Dockerhub直接拉取Docker镜像
 
 ```shell
 # 方式一：从Dockerhub直接拉取Docker镜像
 docker pull paddlepaddle/paddle-lite:2.0.0_beta
 
-# 方式二：本地编译Docker镜像
+# 方式二：本地源码编译Docker镜像
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite/lite/tools
 mkdir mobile_image
@@ -69,9 +67,14 @@ docker build -t paddlepaddle/paddle-lite .
 在base_path目录，执行如下代码创建Docker容器并进入容器
 
 ```shell
-docker run -it --name paddlelite_docker -v $PWD/Paddle-Lite:/Paddle-Lite --net=host paddlepaddle/paddle-lite /bin/bash
+docker run -it \
+  --name paddlelite_docker \
+  -v $PWD/Paddle-Lite:/Paddle-Lite \
+  --net=host \
+  paddlepaddle/paddle-lite /bin/bash
 ```
-容器被命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂在到容器的`/Paddle-Lite`目录，上述命令自动进入容器中。
+
+该命令的含义：将容器命名为`paddlelite_docker`即`<container-name>`，将当前目录下的`Paddle-Lite`文件夹挂载到容器中的的`/Paddle-Lite`目录，并进入容器中。
 
 #### Docker常用命令补充
 
@@ -97,20 +100,24 @@ docker rm <container-name>
 #### 环境要求
 
 - gcc、g++、git、make、curl、python
-- cmake（建议使用3.10或以上版本）
 - Java environment
+- cmake（建议使用3.10或以上版本）
 - Android ndk (ndk18以下版本)
 
 #### 具体步骤
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
 
-1、安装基础软件
+1、安装基础软件和准备Java环境
 
 ```shell
+# 安装基础软件
 apt update
 apt-get install -y --no-install-recommends \
   gcc g++ git make curl python unzip
+
+# 准备Java环境
+apt-get install -y default-jdk
 ```
 
 2、安装cmake（建议使用3.10或以上版本），例如：
@@ -125,13 +132,7 @@ curl -O https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
 
 补充说明：若第一次安装使用 `curl` 后运行出现证书问题： `curl error: Problem with the SSL CA cert (path access rights?)` 。则需要安装 `ca_cert`: `apt-get install ca-certificates`
 
-3、安装Java Environment
-
-```shell
-apt-get install -y default-jdk
-```
-
-4、下载[linux-x86_64环境下的Android NDK](https://developer.android.com/ndk/downloads/)：
+3、下载[linux-x86_64环境下的Android NDK](https://developer.android.com/ndk/downloads/)：
 
 **如果已经有 NDK，可以跳过本步**
 
@@ -140,7 +141,7 @@ cd /tmp && curl -O https://dl.google.com/android/repository/android-ndk-r17c-lin
 cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 ```
 
-5、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
+4、在 `.bashrc` 中设置 `NDK_ROOT` 环境变量指向Android NDK路径：
 
 ```shell
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc

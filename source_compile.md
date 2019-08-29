@@ -192,7 +192,7 @@ git checkout <release-version-tag>
 | --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
 | --arm_lang |必选，选择编译器 | `gcc`、`clang`|
 | --android_stl |必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
-| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
+| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为带依赖的移动端部署库、`test`为移动端单元测试 | `tiny_publish`、`full_publish`、`test` | 
 | --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
 
 ### 编译代码

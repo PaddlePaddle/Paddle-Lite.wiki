@@ -20,15 +20,7 @@
 
 # 源码编译指南
 
-Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh` ，支持三种编译模式：
-
-| 编译模式 | 介绍 | 适用对象 |
-|:-------:|-----|:-------:|
-| tiny_publish | 编译移动端部署库，不依赖任何第三方库 | 用户 |
-| full_publish | 编译所有平台，（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
-| test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
-
-编译流程：
+Paddle-Lite 提供了移动端的一键源码编译脚本 `lite/tools/build.sh`，编译流程如下：
 
 1. 准备环境（选择其一）：Docker交叉编译环境、Linux交叉编译环境
 2. 编译：调用`build.sh`脚本一键编译
@@ -176,7 +168,30 @@ source ~/.bash_profile
 ```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
 cd Paddle-Lite
+git checkout <release-version-tag>
 ```
+
+### 编译模式与编译选项
+
+编译脚本`./lite/tools/build.sh`，支持三种编译模式：
+
+| 编译模式 | 介绍 | 适用对象 |
+|:-------:|-----|:-------:|
+| tiny_publish | 编译移动端部署库，不依赖任何第三方库 | 用户 |
+| full_publish | 编译所有平台，（可将模型转换为无需protobuf依赖的naive buffer格式，供tiny_publish库使用）在内的全量库 | 用户 |
+| test | 编译 tiny_publish + full_publish + 所有移动端的单元测试 | 框架开发者 |
+
+编译脚本`./lite/tools/build.sh`，追加参数说明：
+
+|   参数     |     介绍     |     值     |
+|-----------|-------------|-------------|
+| --arm_os   |必选，选择安装平台     | `android` |
+| --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
+| --arm_lang |必选，选择编译器 | `gcc`、`clang`|
+| --android_stl |必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
+| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
+| --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
+
 ### 编译源代码
 
 - 编译tiny publish so lib，手机端库，体积小，不依赖任何第三方库
@@ -237,15 +252,4 @@ rm -rf third-party
 
 <img src="https://user-images.githubusercontent.com/328693/63672028-9a4a3880-c813-11e9-994f-4e8b78883971.png"/>
 
-### 编译选项
 
-编译脚本 `./lite/tools/build.sh` 参数说明
-
-|   参数     |     介绍     |     值     |
-|-----------|-------------|-------------|
-| --arm_os   |必选，选择安装平台     | `android` |
-| --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
-| --arm_lang |必选，选择编译器 | `gcc`、`clang`|
-| --android_stl |必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
-| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为编译适用于所有平台的全量部署库、`test`为`tiny_publish`和`full_publish`以及单元测试 | `tiny_publish`、`full_publish`、`test` | 
-| --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|

@@ -7,3 +7,9 @@
 需要在 commit message 里加上 `test=develop` 才能触发 CI
 
 # 版本发布检查清单
+
+1. 所有 feature 梳理，确认状态
+2. 所有 QA 测试结果梳理，确认版本可靠
+3. Release note 确认 review 通过
+4. 确认需要 release 的 binary 编译完毕
+

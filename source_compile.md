@@ -74,6 +74,8 @@ docker run -it \
 #### Docker常用命令
 
 ```shell
+# 退出容器但不停止/关闭容器：键盘同时按住三个键：CTRL + q + p
+
 # 启动停止的容器
 docker start <container-name>
 

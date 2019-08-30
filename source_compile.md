@@ -96,7 +96,7 @@ docker rm <container-name>
 
 - gcc、g++、git、make、wget、python、adb
 - Java environment
-- cmake（建议使用3.10）
+- cmake（建议使用3.10或以上版本）
 - Android NDK (建议ndk-r17c)
 
 #### 具体步骤
@@ -138,8 +138,9 @@ source ~/.bashrc
 #### 交叉编译环境要求
 
 - gcc、git、make、curl、unzip
-- cmake（建议使用3.10）
-- Android NDK (建议ndk-r17c)
+- cmake（建议使用3.10或以上版本）
+- 编译Android: Android NDK (建议ndk-r17c)
+- 编译IOS: XCode(Version 10.1)
 
 #### 具体步骤
 
@@ -154,7 +155,7 @@ brew install -y cmake
 #     recommand android-ndk-r17c-darwin-x86_64
 #     ref: https://developer.android.com/ndk/downloads
 #     Note: Skip this step if NDK installed
-cd ~/Document && wget -c https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
+cd ~/Document && curl -O https://dl.google.com/android/repository/android-ndk-r17c-darwin-x86_64.zip
 cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 
 # 4. Add environment ${NDK_ROOT} to `~/.bash_profile` 
@@ -188,17 +189,18 @@ git checkout <release-version-tag>
 
 |   参数     |     介绍     |     值     |
 |-----------|-------------|-------------|
-| `--arm_os`   |必选，选择安装平台     | `android` |
-| `--arm_abi`  |必选，选择编译的arm版本| `armv8`、`armv7`|
-| `--arm_lang` |必选，选择编译器 | `gcc`、`clang`|
-| `--android_stl` |必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
-| `target` |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为带依赖的移动端部署库、`test`为移动端单元测试 | `tiny_publish`、`full_publish`、`test` | 
-| `--build_extra` |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
+| --arm_os   |必选，选择安装平台     | `android`、`ios`、`ios64` |
+| --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
+| --arm_lang |arm_os=android时必选，选择编译器 | `gcc`、`clang`|
+| --android_stl |arm_os=android时必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
+| target |必选，选择编译模式，`tiny_publish`为编译移动端部署库、`full_publish`为带依赖的移动端部署库、`test`为移动端单元测试、`ios`为编译ios端`tiny_publish` | `tiny_publish`、`full_publish`、`test`、 `ios` | 
+| --build_extra |可选，是否编译控制流相关op、kernel | `ON`、`OFF`|
 
 ### 编译代码
 
 - 编译`tiny publish`动态库
 
+#### Android
 ```shell
 ./lite/tools/build.sh \
   --arm_os=android \
@@ -207,6 +209,17 @@ git checkout <release-version-tag>
   --android_stl=c++_static \
   tiny_publish
 ```
+#### IOS
+```shell
+./lite/tools/build.sh \
+  --arm_os=ios64 \
+  --arm_abi=armv8 \
+  ios
+```
+ios tiny publish支持的编译选项：
+* `--arm_os`: 可选ios或者ios64
+* `--arm_abi`: 可选armv7和armv8
+
 
 - 编译`full publish`动态库（**Mac OS下不支持**）
 
@@ -236,11 +249,9 @@ git checkout <release-version-tag>
 
 ```shell
 git clone https://github.com/PaddlePaddle/Paddle-Lite.git
-cd Paddle-Lite
 git checkout <release-version-tag>
+cd Paddle-Lite
 rm -rf third-party
-
-./lite/tools/buid.sh ... # 相关命令参数，就可以开始编译
 ```
 
 之后再根据本文档，进行后续编译时，便会忽略第三方依赖对应的`submodule`，改为下载第三方压缩包。

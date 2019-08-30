@@ -198,9 +198,9 @@ git checkout <release-version-tag>
 
 ### 编译代码
 
-- 编译`tiny publish`动态库
+#### 编译`tiny publish`动态库
 
-#### Android
+##### Android
 ```shell
 ./lite/tools/build.sh \
   --arm_os=android \
@@ -209,7 +209,7 @@ git checkout <release-version-tag>
   --android_stl=c++_static \
   tiny_publish
 ```
-#### IOS
+##### IOS
 ```shell
 ./lite/tools/build.sh \
   --arm_os=ios64 \
@@ -221,7 +221,7 @@ ios tiny publish支持的编译选项：
 * `--arm_abi`: 可选armv7和armv8
 
 
-- 编译`full publish`动态库（**Mac OS下不支持**）
+#### 编译`full publish`动态库（**Mac OS下不支持**）
 
 ```shell
 ./lite/tools/build.sh \

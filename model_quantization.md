@@ -247,7 +247,7 @@ adb shell chmod +x /data/local/tmp/mobilenetv1_light_api
 adb shell /data/local/tmp/mobilenetv1_light_api               \
     --model_dir=/data/local/tmp/mobilenet_v1_quant_opt
 ```
-**Demo 程序运行结果如下：**
+**程序运行结果如下：**
 ```bash
 Output dim: 1000
 Output[0]: 0.000228

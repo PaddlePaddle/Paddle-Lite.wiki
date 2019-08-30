@@ -1,7 +1,7 @@
 <!--ts-->
-   * [Benchmark 测试方法](#benchmark-测试方法)
-      * [1. 一键Benchmark](#1-一键benchmark)
-      * [2. 逐步测试说明](#2-逐步测试说明)
+   * [Benchmark 准备](#benchmark准备)
+      * [1. 一键Benchmark](#一-一键benchmark)
+      * [2. 逐步Benchmark](#二-逐步Benchmark)
          * [1. benchmark可执行文件](#1-benchmark可执行文件)
          * [2. 下载模型](#2-下载模型)
          * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
@@ -9,17 +9,24 @@
       * [3. 完整实例](#3-完整实例)
 <!--te-->
 
-# Benchmark 测试方法
+# Benchmark准备
 
-Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/command-line/adb)。
+本文将会介绍，在Ubuntu:16.04交叉编译环境下，用安卓手机在终端测试Paddle-Lite的性能。
 
-可以选择“一键Benchmark”快速测试Lite性能，也可以按照“逐步测试说明”灵活测试Lite性能。
+执行以下命令，安装[adb](https://developer.android.com/studio/command-line/adb)等软件
+
+```shell
+sudo apt update
+sudo apt install -y wget adb
+```
+
+下面将会介绍**一键Benchmark**，以及将其拆解后的**逐步benchmark**。
 
 ## 一. 一键Benchmark
 
 **1.检查手机连接**
 
-安卓手机，开启开发者模式 -> 开启USB调试，连接到电脑在终端输入`adb devices`命令，可查看当前连接到的设备
+安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试。在电脑终端输入`adb devices`命令，查看当前连接到的设备，如：
 
 ```shell
 $ adb devices
@@ -29,11 +36,10 @@ List of devices attached
 
 **2. 一键benchmark**
 
-```shell
-# 下载一键benchmark脚本`run_benchmark.sh`
-wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
+下载一键benchmark脚本`run_benchmark.sh`，并执行该脚本：
 
-# 执行一键benchmark
+```shell
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 sh run_benchmark.sh
 ```
 
@@ -44,7 +50,7 @@ sh run_benchmark.sh
 3. 执行一键测试脚本`benchmark.sh`（多台手机连接USB，请在`benchmark.sh`脚本中对`adb`命令后加上测试手机的`serial number`）；
 4. 从手机下载benchmark结果`result_armv7.txt`和`result_armv8.txt`，到当前目录。
 
-## 二. 逐步测试说明
+## 二. 逐步Benchmark
 
 ### 1. benchmark可执行文件
 

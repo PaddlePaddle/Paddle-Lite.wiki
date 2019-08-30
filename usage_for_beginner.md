@@ -1,9 +1,11 @@
-# 新人指南
+# C++ API接口使用指南
 
 请参考[源码编译](./source_compile)确保 Lite 可以正确编译，下面用Lite的c++接口加载并执行 MobileNetV1 模型为例，详细说明使用方法。
 
 ## 准备模型
+
 Lite支持PaddlePaddle训练好的模型，MobileNetV1模型可以由以下三种方式得到：
+
 - 直接下载训练好的[MobileNetV1模型](https://paddle-inference-dist.bj.bcebos.com/mobilenet_v1.tar.gz)
 - 使用[PaddlePaddle](https://paddlepaddle.org.cn/)构建MobileNetV1网络并训练
 - 使用[X2Paddle](./x2paddle)对caffe或者tensorflow的MobileNetV1模型进行转换得到
@@ -32,7 +34,7 @@ auto predictor = lite_api::CreatePaddlePredictor(config);
 
 得到input_tensor，设置输入值，此处我们设定为全1
 
-```c++
+```cpp
 // 获取第 j 个 tensor 的句柄
 auto input_tensor = predictor->GetInput(j);
 input_tensor->Resize(input_shapes[j]);
@@ -50,7 +52,7 @@ for (int i = 0; i < input_num; ++i) {
 
 ## 执行并输出
 
-```c++
+```cpp
 predictor.Run()；
 auto* out = predictor.GetOutput(0);
 LOG(INFO) << "dims " << out->dims();

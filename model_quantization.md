@@ -7,6 +7,7 @@ Paddle-Lite支持加载运行[PaddlePaddle框架](https://github.com/PaddlePaddl
 **用户须知**: 现阶段的量化训练主要针对卷积层（包括二维卷积和Depthwise卷积）以及全连接层进行量化。卷积层和全连接层在PaddlePaddle框架中对应算子包括conv2d、depthwise_conv2d和mul等。量化训练会对conv2d、depthwise_conv2d和mul进行量化操作，且要求它们的输入中必须包括激活和参数两部分。
 
 #### 1. 安装PaddlePaddle1.5.1版本
+根据操作系统、安装方式、Python版本和CUDA版本，按照[官方说明](https://paddlepaddle.org.cn/start)安装PaddlePaddle。比如：
 ```bash
 pip install paddlepaddle-gpu==1.5.1.post107
 ```

@@ -6,7 +6,6 @@
          * [2. 下载模型](#2-下载模型)
          * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
          * [4. 测试](#4-测试)
-      * [3. 完整实例](#3-完整实例)
 <!--te-->
 
 # Benchmark准备
@@ -47,7 +46,7 @@ sh run_benchmark.sh
 
 1. 下载模型，并上传手机：包含mobilenetv1/v2、shufflenetv2、squeezenetv1.1、mnasnet；
 2. 下载pre-built android-armv7和android-armv8的可执行文件，并上传手机：`benchmark_bin_v7`和`benchmark_bin_v8`；
-3. 执行一键测试脚本`benchmark.sh`（多台手机连接USB，请在`benchmark.sh`脚本中对`adb`命令后加上测试手机的`serial number`）；
+3. 自动执行另一个脚本`benchmark.sh`（多台手机连接USB，请在`benchmark.sh`脚本中对`adb`命令后加上测试手机的`serial number`）；
 4. 从手机下载benchmark结果`result_armv7.txt`和`result_armv8.txt`，到当前目录。
 
 ## 二. 逐步Benchmark
@@ -71,8 +70,6 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 按照“[源码编译](./source_compile)”配置Lite的编译环境
 
 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
-
-*编译ARM-V7 benchmark_bin*
 
 ```shell
 ###########################################
@@ -135,47 +132,18 @@ benchmark测试的执行脚本`benchmark.sh` 位于源码中的`/PaddleLite/lite
 
 运行 benchmark.sh 脚本执行测试
 
-```bash
+```shell
+# Benchmark for android-armv7
 sh benchmark.sh ./benchmark_bin_v7 ./benchmark_models result_armv7.txt
-```
-测试结束后，结果保存在当前目录下的result_armv7.txt文件中。
 
-```bash
+# Benchmark for android-armv8
 sh benchmark.sh ./benchmark_bin_v8 ./benchmark_models result_armv8.txt
 ```
-测试结束后，结果保存在当前目录下的result_armv8.txt文件中。
-
-## 三. 完整实例 
-
-**连接手机**
-
-将测试手机连接电脑，确保手机打开调试模式和文件传输。打开终端，执行```adb devices```，可以看到连接的设备。
-
-![image-1](https://user-images.githubusercontent.com/52520497/63687477-5bc67500-c837-11e9-919d-0f667cdc5e81.png)
-
-**下载run_benchmark.sh**
-
-执行如下命令
-
-```sh
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
-```
-
-![image](https://user-images.githubusercontent.com/52520497/63691998-48210b80-c843-11e9-906a-ab64abea8bd5.png)
-
-**执行run_benchmark.sh**
-
-执行如下命令，会自动下载模型文件（benchmark_models）、可执行文件（benchmark_bin_v7、benchmark_bin_v8）和benchmark.sh，然后测试所有模型在1、2和4线程的执行速度。
-
-```sh
-sh run_benchmark.sh
-```
+测试结束后，armv7和armv8的结果，分别保存在当前目录下的`result_armv7.txt`和`result_armv8.txt`文件中。
 
 **查看测试结果**
 
-测试需要一定时间，测试完毕后，可以在当前目录的result_armv7.txt和result_armv8.txt文件查看到测试结果。
-
-ARM-V7的测试结果 
+在当前目录的`result_armv7.txt`和`result_armv8.txt`文件，查看测试结果。
 
 ```shell
 run benchmark armv7
@@ -202,11 +170,7 @@ Threads=4 Warmup=10 Repeats=30
 -- shufflenet_v2         avg = 38.0762 ms
 -- squeezenet_v11        avg = 64.2201 ms
 --------------------------------------
-```
 
-ARM-V8的测试结果 
-
-```shell
 run benchmark armv8
 --------------------------------------
 PaddleLite Benchmark

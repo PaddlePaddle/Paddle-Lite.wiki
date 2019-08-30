@@ -219,7 +219,10 @@ git checkout <release-version-tag>
 ios tiny publish支持的编译选项：
 * `--arm_os`: 可选ios或者ios64
 * `--arm_abi`: 可选armv7和armv8
-
+* 如果mac编译过程中报错："Invalid CMAKE_DEVELOPER_ROOT: does not exist", 运行：
+```shell
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+```
 
 #### 编译`full publish`动态库（**Mac OS下不支持**）
 

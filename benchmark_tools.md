@@ -19,27 +19,30 @@ Benchmark的测试过程需要安装[adb](https://developer.android.com/studio/c
 
 **1.检查手机连接**
 
-安卓手机以开发者模式连接到电脑，输入`adb devices`命令可以查看当前连接到的设备
+安卓手机，开启开发者模式 -> 开启USB调试，连接到电脑在终端输入`adb devices`命令，可查看当前连接到的设备
 
-![image-1](https://user-images.githubusercontent.com/52520497/63687477-5bc67500-c837-11e9-919d-0f667cdc5e81.png)
-
-**2.下载 `run_benchmark.sh` 脚本**
-
-```bash
-wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
+```shell
+$ adb devices
+List of devices attached
+712QSDSEMMS7C   device
 ```
 
-**3.执行 `run_benchmark.sh` 脚本**
+**2. 一键benchmark**
 
-```sh
+```shell
+# 下载一键benchmark脚本`run_benchmark.sh`
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
+
+# 执行一键benchmark
 sh run_benchmark.sh
 ```
 
-`run_benchmark` 执行过程会自动下载测试模型 `benchmark_models`、可执行文件 `benchmark_bin_v7`和`benchmark_bin_v8` 到本地，自动下载并执行测试脚本 `benchmark.sh`。
+该脚本会：
 
-**4.查看测试结果**
-
-`benchmark.sh` 执行过程会通过`adb` 将文件上传到手机并测试。测试结束后，测试结果保存在当前目录的 `result_armv7.txt` 和`result_armv8.txt`文件。
+1. 下载模型，并上传手机：包含mobilenetv1/v2、shufflenetv2、squeezenetv1.1、mnasnet；
+2. 下载pre-built android-armv7和android-armv8的可执行文件，并上传手机：`benchmark_bin_v7`和`benchmark_bin_v8`；
+3. 执行一键测试脚本`benchmark.sh`（多台手机连接USB，请在`benchmark.sh`脚本中对`adb`命令后加上测试手机的`serial number`）；
+4. 从手机下载benchmark结果`result_armv7.txt`和`result_armv8.txt`，到当前目录。
 
 ## 二. 逐步测试说明
 
@@ -49,13 +52,11 @@ sh run_benchmark.sh
 
 **下载benchmark_bin可执行文件**
 
-下载ARM-V7 benchmark_bin
-```bash
+```shell
+# Download benchmark_bin for android-armv7
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7
-```
 
-下载ARM-V8 benchmark_bin
-```bash
+# Download benchmark_bin for android-armv8
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ```
 
@@ -66,27 +67,30 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 下载源码后进入Paddle-Lite根目录，使用ci_build.sh脚本编译出 ` benchmark_bin` 
 
 *编译ARM-V7 benchmark_bin*
-```bash
+
+```shell
+###########################################
+# Build benchmark_bin for android-armv7   #
+###########################################
 ./lite/tools/ci_build.sh  \
   --arm_os="android" \
   --arm_abi="armv7" \
   --arm_lang="gcc " \
   build_arm
-```
 
-编译完成后，有`/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin`
+# build result see: <paddle-lite-repo>/build.lite.android.armv7.gcc/lite/api/benchmark_bin
 
-*编译ARM-V8 benchmark_bin*
-
-```shell
+###########################################
+# Build benchmark_bin for android-armv8   #
+###########################################
 ./lite/tools/ci_build.sh  \
   --arm_os="android" \
   --arm_abi="armv8" \
   --arm_lang="gcc "  \
   build_arm
-```
 
-编译完成后，有`/paddlelite/build.lite.android.armv7.gcc/lite/api/benchmark_bin`
+# build result see: <paddle-lite-repo>/build.lite.android.armv8.gcc/lite/api/benchmark_bin
+```
 
 > **注意**：为了避免在docker内部访问不到手机的问题，建议编译得到benchmark_bin后退出到docker外面，并且将benchmark_bin文件拷贝到一个临时目录。然后在该临时目录下，按照下面步骤下载模型、拷贝脚本、测试。
 

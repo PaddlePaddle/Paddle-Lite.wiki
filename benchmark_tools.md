@@ -5,7 +5,7 @@
       * [2. 逐步Benchmark](#二-逐步Benchmark)
          * [1. 获取benchmark可执行文件](#1-获取benchmark可执行文件)
          * [2. 下载模型](#2-下载模型)
-         * [3. benchmark-sh脚本](#3-benchmark-sh脚本)
+         * [3. benchmark.sh脚本](#3-benchmark-sh脚本)
          * [4. 测试](#4-测试)
 <!--te-->
 

@@ -11,27 +11,21 @@
 
 # Benchmark
 
-本文将会介绍，在Ubuntu:16.04交叉编译环境下，用安卓手机在终端测试Paddle-Lite的性能。
+本文将会介绍，在**Ubuntu:16.04交叉编译环境**下，用安卓手机在终端测试Paddle-Lite的性能，并介绍两种Benchmark方法：
+
+1. **一键Benchmark**：适用于想快速获得常见模型性能的用户；
+2. **逐步Benchmark**：将**一键Benchmark**流程拆解讲解。
 
 # 环境准备
 
-先执行以下命令，安装[adb](https://developer.android.com/studio/command-line/adb)等软件
+执行以下命令，准备[adb](https://developer.android.com/studio/command-line/adb)等必备软件：
 
 ```shell
 sudo apt update
 sudo apt install -y wget adb
 ```
 
-下面将会介绍两种Benchmark方法：
-
-1. **一键Benchmark**：适用于想快速获得常见模型性能的用户；
-2. **逐步Benchmark**：将**一键Benchmark**流程拆解讲解。
-
-## 一. 一键Benchmark
-
-**1.检查手机连接**
-
-安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试。在电脑终端输入`adb devices`命令，查看当前连接到的设备，如：
+检查手机连接，安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试。在电脑终端输入`adb devices`命令，查看当前连接到的设备，如：
 
 ```shell
 $ adb devices
@@ -39,16 +33,16 @@ List of devices attached
 712QSDSEMMS7C   device
 ```
 
-**2. 一键benchmark**
+## 一. 一键Benchmark
 
-下载脚本`run_benchmark.sh`并执行：
+执行：
 
 ```shell
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
 sh run_benchmark.sh
 ```
 
-该脚本会：
+该`run_benchmark.sh`脚本会：
 
 1. 下载模型，并上传手机：包含mobilenetv1/v2、shufflenetv2、squeezenetv1.1、mnasnet；
 2. 下载pre-built android-armv7和android-armv8的可执行文件，并上传手机：`benchmark_bin_v7`和`benchmark_bin_v8`；

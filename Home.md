@@ -4,25 +4,30 @@
 Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 **高性能、多硬件、轻量级** 。 Lite 目前已经支持 ARM CPU, Mali GPU, Adreno GPU, Huawei NPU 等多种硬件，正在逐步增加 X86 CPU, Nvidia GPU 等多款硬件，相关硬件性能业内领先。
 
 ## 简介
+
 - [技术特点](./tech_highlights)
 - [架构设计](./architecture)
-- [Android/IOS APP demo](https://github.com/PaddlePaddle/Paddle-Lite-Demo)
 - [Road Map](./roadmap)
 
-## 安装
-- [源码编译](./source_compile)
-
-## 使用
-- [使用流程](./tutorial)
-- [C++实例](./cxx_demo)
-- [Java实例](./java_demo)
-- [模型转化方法](./model_optimize_tool)
-
 ## Benchmark
+
 - [最新性能](./benchmark)
 - [测试方法](./benchmark_tools)
 
+## 安装
+
+- [源码编译](./source_compile)
+
+## 使用
+
+- [使用流程](./tutorial)
+- [C++实例](./cxx_demo)
+- [Java实例](./java_demo)
+- [Android/IOS APP demo](https://github.com/PaddlePaddle/Paddle-Lite-Demo)
+- [模型转化方法](./model_optimize_tool)
+
 ## 进阶
+
 - [通过 X2Paddle 支持 Caffe, TensorFlow 模型](x2paddle)
 - [模型量化](./model_quantization)
 - [支持Op列表](./support_operation_list)
@@ -34,12 +39,14 @@ Lite 框架是 PaddleMobile 新一代架构，重点支持mobile上的预测的 
 - [使用FPGA](./fpga)
 
 ## 开发者文档
+
 - [开发须知](./for-developer)
 - [版本发布检查清单](./for-developer)
 
-
 ## FAQ
+
 - 有问题或建议可以发 ISSUE，我们会专人跟进！
+- 欢迎加入Paddle-Lite百度官方群，群聊号码：696965088
 
 ## paddle-mobile
 

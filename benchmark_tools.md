@@ -3,9 +3,9 @@
       * [环境准备](#环境准备)
       * [1. 一键Benchmark](#一-一键benchmark)
       * [2. 逐步Benchmark](#二-逐步Benchmark)
-         * [1. benchmark可执行文件](#1-benchmark可执行文件)
+         * [1. 获取benchmark可执行文件](#1-获取benchmark可执行文件)
          * [2. 下载模型](#2-下载模型)
-         * [3. benchmark.sh 脚本](#3-benchmarksh-脚本)
+         * [3. benchmark-sh脚本](#3-benchmark-sh脚本)
          * [4. 测试](#4-测试)
 <!--te-->
 
@@ -35,7 +35,7 @@ List of devices attached
 
 ## 一. 一键Benchmark
 
-执行：
+执行以下命令：
 
 ```shell
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh
@@ -53,7 +53,7 @@ sh run_benchmark.sh
 
 ### 1. 获取benchmark可执行文件
 
-benchmark_bin文件可以测试PaddleLite的性能。有两种方式获得：下载预编译好的benchmark_bin，自己编译Lite源码得到。
+benchmark_bin文件可以测试PaddleLite的性能，有下面两种方式获得。
 
 #### 方式一：下载benchmark_bin可执行文件
 
@@ -65,9 +65,9 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v7
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 ```
 
-#### 方式二：由源码编译出benchmark_bin文件
+#### 方式二：由源码编译benchmark_bin文件
 
-根据[源码编译](./source_compile)准备编译环境，并下载`<release-version-tag>`源码，执行以下命令：
+根据[源码编译](./source_compile)准备编译环境，拉取PaddleLite最新release发布版代码，并在仓库根目录，执行：
 
 ```shell
 ###########################################

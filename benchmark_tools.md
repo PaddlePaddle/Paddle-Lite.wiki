@@ -28,7 +28,7 @@ sudo apt install -y wget adb
 ```shell
 adb devices
 ```
-命令成功执行，显示结果类似下面（序列码略以有不同）：
+命令成功执行，显示结果类似下面（序列码略有不同）：
 ```shell
 List of devices attached
 712QSDSEMMS7C   device
@@ -100,7 +100,7 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 
 PaddleLite为Benchmark准备好了[常见Benchmark模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)。
 
-执行以下命令，下载所有Benchmark模型并解压：
+执行以下命令，下载常见Benchmark模型并解压：
 
 ```shell
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz

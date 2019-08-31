@@ -191,7 +191,7 @@ git checkout <release-version-tag>
 
 |   参数     |     介绍     |     值     |
 |-----------|-------------|-------------|
-| --arm_os   |必选，选择安装平台     | `android`、`ios`、`ios64` |
+| --arm_os   |必选，选择安装平台     | `android`、`ios`、`ios64`、`armlinux` |
 | --arm_abi  |必选，选择编译的arm版本| `armv8`、`armv7`|
 | --arm_lang |arm_os=android时必选，选择编译器 | `gcc`、`clang`|
 | --android_stl |arm_os=android时必选，选择静态链接STL或动态链接STL | `c++_static`、`c++_shared`|
@@ -225,15 +225,32 @@ ios tiny publish支持的编译选项：
 ```shell
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```
+##### ARMLinux
+```shell
+./lite/tools/build.sh \
+  --arm_os=armlinux \
+  --arm_abi=armv8 \
+  --arm_lang=gcc \
+  tiny_publish
+```
 
 #### 编译`full publish`动态库（**Mac OS下不支持**）
 
+##### Android
 ```shell
 ./lite/tools/build.sh \
   --arm_os=android \
   --arm_abi=armv8 \
   --arm_lang=gcc \
   --android_stl=c++_static \
+  full_publish
+```
+##### ARMLinux
+```shell
+./lite/tools/build.sh \
+  --arm_os=armlinux \
+  --arm_abi=armv8 \
+  --arm_lang=gcc \
   full_publish
 ```
 

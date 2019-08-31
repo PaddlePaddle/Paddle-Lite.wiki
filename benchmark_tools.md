@@ -28,7 +28,7 @@ sudo apt install -y wget adb
 检查手机连接，安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试。在电脑终端输入`adb devices`命令，查看当前连接到的设备，如：
 
 ```shell
-$ adb devices
+adb devices
 List of devices attached
 712QSDSEMMS7C   device
 ```

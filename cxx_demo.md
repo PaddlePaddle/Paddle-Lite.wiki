@@ -16,9 +16,11 @@
 
 ## 编译
 
-首先按照“ [PaddleLite 源码编译](https://github.com/PaddlePaddle/Paddle-Lite/wiki/source_compile)”准备Lite开发环境，之后拉取最新 [PaddleLite 源码](https://github.com/PaddlePaddle/Paddle-Lite)，编译出你手机架构对应的预测库。我们以 `armv8 ` 架构为例介绍编译过程：进入Paddle-Lite 目录，运行以下命令编译代码：
+首先按照[PaddleLite 源码编译](https://github.com/PaddlePaddle/Paddle-Lite/wiki/source_compile)准备交叉编译环境，之后拉取最新[PaddleLite release发布版代码](https://github.com/PaddlePaddle/Paddle-Lite)。下面以Android-ARMv8架构为例，介绍编译过程，并最终在手机上跑通MobilNetv1模型。
 
-```bash
+进入 Paddle-Lite 目录，运行以下命令编译代码：
+
+```shell
 ./lite/tools/build.sh        \
     --arm_os=android         \
     --arm_abi=armv8          \
@@ -38,19 +40,19 @@ third_party/gflags/
 ```
 
 ## 准备执行环境
-执行环境，可以直接使用安卓手机；如果没有手机，我们也提供了安卓模拟器的测试方式。
 
-### 使用安卓手机
-将手机打开开发者模式，之后用USB连上电脑。
+执行环境有两种：使用安卓手机；若没安卓手机，也可在安卓模拟器中执行。
 
-在 `adb devices` 能够看到相应的设备。
+### 环境一：使用安卓手机
 
-### 使用安卓模拟器
+将手机连上电脑，在手机上打开选项 -> 开启-开发者模式 -> 开启-USB调试模式。确保 `adb devices` 能够看到相应的设备。
 
-运行下面指令可以分别创建armv8架构和armv7架构的安卓模拟器。若需在真机测试，将模拟器换成相应架构的真机环境即可。
+### 环境二：使用安卓模拟器
 
-```bash
-# armv8
+运行下面命令，分别创建安卓armv8、armv7架构的模拟器。若需在真机测试，将模拟器换成相应架构的真机环境即可。
+
+```shell
+# android-armv8
 adb kill-server
 adb devices | grep emulator | cut -f1 | while read line; do adb -s $line emu kill; done
 echo n | avdmanager create avd -f -n paddle-armv8 -k "system-images;android-24;google_apis;arm64-v8a"
@@ -58,8 +60,8 @@ echo -ne '\n' | ${ANDROID_HOME}/emulator/emulator -avd paddle-armv8 -noaudio -no
 sleep 1m
 ```
 
-```bash
-# armv7
+```shell
+# android-armv7
 adb kill-server
 adb devices | grep emulator | cut -f1 | while read line; do adb -s $line emu kill; done
 echo n | avdmanager create avd -f -n paddle-armv7 -k "system-images;android-24;google_apis;armeabi-v7a"
@@ -73,7 +75,9 @@ sleep 1m
 cd inference_lite_lib.android.armv8/demo/cxx/mobile_full
 wget http://paddle-inference-dist.bj.bcebos.com/mobilenet_v1.tar.gz
 tar zxvf mobilenet_v1.tar.gz
+
 make
+
 adb -s emulator-5554 push mobilenet_v1 /data/local/tmp/
 adb -s emulator-5554 push mobilenetv1_full_api /data/local/tmp/
 adb -s emulator-5554 shell chmod +x /data/local/tmp/mobilenetv1_full_api

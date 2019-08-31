@@ -22,7 +22,7 @@ Paddle-Lite 框架是 PaddleMobile 新一代架构，重点支持移动端推理
 ## 使用
 
 - [使用流程](./tutorial)
-- [C++实例](./c++_demo)
+- [C++实例](./cpp_demo)
 - [Java实例](./java_demo)
 - [Android/IOS APP demo](https://github.com/PaddlePaddle/Paddle-Lite-Demo)
 - [模型转化方法](./model_optimize_tool)

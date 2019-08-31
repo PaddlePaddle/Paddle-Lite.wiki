@@ -47,7 +47,7 @@ Paddle-Lite 框架是 PaddleMobile 新一代架构，重点支持移动端推理
 ## FAQ
 
 - 有问题或建议可以发 ISSUE，我们会专人跟进！
-- 欢迎加入Paddle-Lite百度官方群，群聊号码：696965088
+- 欢迎加入Paddle-Lite百度官方QQ群：696965088
 
 ## paddle-mobile
 

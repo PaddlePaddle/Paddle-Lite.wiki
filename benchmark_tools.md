@@ -18,17 +18,18 @@
 
 # 环境准备
 
-执行以下命令，准备[adb](https://developer.android.com/studio/command-line/adb)等必备软件：
-
+1. 准备[adb](https://developer.android.com/studio/command-line/adb)等必备软件：
 ```shell
 sudo apt update
 sudo apt install -y wget adb
 ```
-
-检查手机连接，安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试。在电脑终端输入`adb devices`命令，查看当前连接到的设备，如：
-
+2. 检查手机与电脑连接。安卓手机USB连上电脑，打开设置 -> 开启开发者模式 -> 开启USB调试 -> 允许（授权）当前电脑调试手机；
+3. 在电脑终端输入`adb devices`命令，查看当前连接到的设备：
 ```shell
 adb devices
+```
+命令成功执行，显示结果类似下面（序列码略以有不同）：
+```shell
 List of devices attached
 712QSDSEMMS7C   device
 ```
@@ -67,7 +68,7 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 
 #### 方式二：由源码编译benchmark_bin文件
 
-根据[源码编译](./source_compile)准备编译环境，拉取PaddleLite最新release发布版代码，并在仓库根目录，执行：
+根据[源码编译](./source_compile)准备编译环境，拉取PaddleLite最新release发布版代码，并在仓库根目录下，执行：
 
 ```shell
 ###########################################
@@ -97,18 +98,16 @@ wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_bin_v8
 
 ### 2. 下载模型
 
-PaddleLite提供多个[常见模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)用于benchmark测试，包括mobilenetv1、mobilenetv2、shufflenetv2、squeezenet_v1.1和mnasnet。上述模型都已经使用`model_optimize_tool`进行转化，而且Lite移动端只支持加载转化后的模型。如果需要测试其他模型，请先参考[模型转化方法](./model_optimize_tool)。
+PaddleLite为Benchmark准备好了[常见Benchmark模型](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz)。
 
-**下载所有model并解压**
+执行以下命令，下载所有Benchmark模型并解压：
 
-```bash
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz
+```shell
+wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/benchmark_models.tar.gz
 tar zxvf benchmark_models.tar.gz
 ```
 
-**下载单个模型直接测试**
-
-| 说明            | 链接                                                         |
+| 模型            | 下载地址                                                        |
 | --------------- | ------------------------------------------------------------ |
 | MobilenetV1     | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/mobilenet_v1.tar.gz) |
 | MobilenetV2     | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/mobilenet_v2.tar.gz) |
@@ -116,7 +115,10 @@ tar zxvf benchmark_models.tar.gz
 | Squeezenet_V1.1 | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/squeezenet_v11.tar.gz) |
 | Mnasnet         | [下载](https://paddle-inference-dist.bj.bcebos.com/PaddleLite/mnasnet.tar.gz) |
 
->测试的时候，模型需要放入当前路径的 `benchmark_models` 文件夹
+> 注：若要使用测试脚本，**对单个模型测试**，请把单个模型放入 `benchmark_models` 文件夹，并确保测试脚本、`benchmark_models`文件夹在同一级的目录。
+
+注：上述模型都已经使用`model_optimize_tool`进行转化，而且Lite移动端只支持加载转化后的模型。如果需要测试其他模型，请先参考[模型转化方法](./model_optimize_tool)。
+
 
 ### 3. benchmark.sh 脚本
 

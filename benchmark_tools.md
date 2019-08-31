@@ -1,5 +1,6 @@
 <!--ts-->
-   * [Benchmark 准备](#benchmark准备)
+  * [Benchmark](#Benchmark)
+      * [环境准备](#环境准备)
       * [1. 一键Benchmark](#一-一键benchmark)
       * [2. 逐步Benchmark](#二-逐步Benchmark)
          * [1. benchmark可执行文件](#1-benchmark可执行文件)
@@ -8,18 +9,23 @@
          * [4. 测试](#4-测试)
 <!--te-->
 
-# Benchmark准备
+# Benchmark
 
 本文将会介绍，在Ubuntu:16.04交叉编译环境下，用安卓手机在终端测试Paddle-Lite的性能。
 
-执行以下命令，安装[adb](https://developer.android.com/studio/command-line/adb)等软件
+# 环境准备
+
+先执行以下命令，安装[adb](https://developer.android.com/studio/command-line/adb)等软件
 
 ```shell
 sudo apt update
 sudo apt install -y wget adb
 ```
 
-下面将会介绍**一键Benchmark**，以及将其拆解后的**逐步benchmark**。
+下面将会介绍两种Benchmark方法：
+
+1. **一键Benchmark**：适用于想快速获得常见模型性能的用户；
+2. **逐步Benchmark**：将**一键Benchmark**流程拆解讲解。
 
 ## 一. 一键Benchmark
 
@@ -35,7 +41,7 @@ List of devices attached
 
 **2. 一键benchmark**
 
-下载一键benchmark脚本`run_benchmark.sh`，并执行该脚本：
+下载脚本`run_benchmark.sh`并执行：
 
 ```shell
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh

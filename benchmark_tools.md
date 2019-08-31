@@ -36,7 +36,7 @@ List of devices attached
 
 ## 一. 一键Benchmark
 
-执行以下命令：
+执行以下命令，完成Benchmark：
 
 ```shell
 wget -c https://paddle-inference-dist.bj.bcebos.com/PaddleLite/run_benchmark.sh

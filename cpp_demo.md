@@ -128,25 +128,36 @@ Output[900]: 0.000586
 
 代码示例：
 ```cpp
-  // 1. Set MobileConfig
+  // 1. Create MobileConfig
   MobileConfig config;
+
+  // 2. Load model
   config.set_model_dir("path to your model directory");    //model dir
+    /*load model: Lite supports loading model from file or from memory (naive buffer from optimized model)
+    //Method One: Load model from memory:
+    void set_model_buffer(const char* model_buffer,
+                        size_t model_buffer_size,
+                        const char* param_buffer,
+                        size_t param_buffer_size)
+    //Method Two: Load model from file:
+    void set_model_dir(const std::string& model_dir)  */
+
+  // 3. Set MobileConfig (or you can skip this step to use default value):
   config.set_power_mode(LITE_POWER_HIGH);   //power mode
-  /*power modes
+    /*power modes: Lite supports the following power modes
         LITE_POWER_HIGH
         LITE_POWER_LOW 
  	LITE_POWER_FULL
   	LITE_POWER_NO_BIND
   	LITE_POWER_RAND_HIGH
-  	LITE_POWER_RAND_LOW 
-  */
+  	LITE_POWER_RAND_LOW */
   config.set_threads("num of threads");        //threads
 
-  // 2. Create PaddlePredictor by MobileConfig
+  // 4. Create PaddlePredictor by MobileConfig
   std::shared_ptr<PaddlePredictor> predictor =
   CreatePaddlePredictor<MobileConfig>(config);
 
-  // 3. Prepare input data
+  // 5. Prepare input data
   std::unique_ptr<Tensor> input_tensor(std::move(predictor->GetInput(0)));
   input_tensor->Resize({1, 3, 224, 224});
   auto* data = input_tensor->mutable_data<float>();
@@ -154,10 +165,10 @@ Output[900]: 0.000586
     data[i] = 1;
   }
 
-  // 4. Run predictor
+  // 6. Run predictor
   predictor->Run();
 
-  // 5. Get output
+  // 7. Get output
   std::unique_ptr<const Tensor> output_tensor(
   std::move(predictor->GetOutput(0)));
 ```

@@ -200,6 +200,8 @@ git checkout <release-version-tag>
 
 ### 编译代码
 
+注意：编译前请删除lite/api目录下的paddle_use_ops.h和paddle_use_kernels.h
+
 #### 编译`tiny publish`动态库
 
 ##### Android
@@ -235,6 +237,8 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```
 
 #### 编译`full publish`动态库（**Mac OS下不支持**）
+
+注意：编译前请删除lite/api目录下的paddle_use_ops.h和paddle_use_kernels.h
 
 ##### Android
 ```shell

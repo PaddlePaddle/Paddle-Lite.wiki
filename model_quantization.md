@@ -1,4 +1,18 @@
-[TOC]
+<!--ts-->
+* [模型量化](#模型量化)
+  * [一、使用PaddleSlim模型压缩工具获取量化模型](#使用PaddleSlim模型压缩工具获取量化模型)
+     * [1. 安装PaddlePaddle1.5.1版本](#1安装PaddlePaddle1.5.1版本)
+     * [2. 克隆量化训练所需的代码库](#2克隆量化训练所需的代码库)
+     * [3. 数据准备](#3数据准备)
+     * [4. 压缩脚本介绍](#4压缩脚本介绍)
+  * [二、使用Paddle-Lite运行量化模型推理](#二使用Paddle-Lite运行量化模型推理)
+     * [1. 在手机端准备量化模型文件](#1在手机端准备量化模型文件)
+     * [2. 使用模型优化工具（model_optimize_tool）对量化模型进行优化](#2使用模型优化工具（model_optimize_tool）对量化模型进行优化)
+     * [3. 使用mobilenetv1_light_api运行优化后的量化模型](#3使用mobilenetv1_light_api运行优化后的量化模型)
+
+<!-- Added by: , at: Thu Aug 29 16:00:45 CST 2019 -->
+
+<!--te-->
 
 # 模型量化
 
@@ -9,10 +23,18 @@ Paddle-Lite支持加载运行[PaddlePaddle框架](https://github.com/PaddlePaddl
 **用户须知**: 现阶段的量化训练主要针对卷积层（包括二维卷积和Depthwise卷积）以及全连接层进行量化。卷积层和全连接层在PaddlePaddle框架中对应算子包括conv2d、depthwise_conv2d和mul等。量化训练会对conv2d、depthwise_conv2d和mul进行量化操作，且要求它们的输入中必须包括激活和参数两部分。
 
 #### 1. 安装PaddlePaddle1.5.1版本
-根据操作系统、安装方式、Python版本和CUDA版本，按照[官方说明](https://paddlepaddle.org.cn/start)安装PaddlePaddle。比如：
+根据操作系统、安装方式、Python版本和CUDA版本，按照[官方说明](https://paddlepaddle.org.cn/start)安装PaddlePaddle1.5.1版本。比如：
+
+Ubuntu 16.04.4 LTS操作系统，GPU版本安装
 ```bash
-pip install paddlepaddle-gpu==1.5.1.post107
+pip install paddlepaddle-gpu==1.5.1.post107 -i https://mirrors.aliyun.com/pypi/simple/
 ```
+
+Ubuntu 16.04.4 LTS操作系统，CPU版本安装
+```bash
+pip install paddlepaddle==1.5.1 -i https://mirrors.aliyun.com/pypi/simple/
+```
+
 #### 2. 克隆量化训练所需的代码库
 克隆[PaddlePaddle/models](https://github.com/PaddlePaddle/models)到本地，并进入models/PaddleSlim路径。执行如下命令：
 ```bash

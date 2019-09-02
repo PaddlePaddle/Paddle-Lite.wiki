@@ -1,13 +1,13 @@
 <!--ts-->
 * [模型量化](#模型量化)
   * [一、使用PaddleSlim模型压缩工具获取量化模型](#一使用PaddleSlim模型压缩工具获取量化模型)
-     * [1. 安装PaddlePaddle1.5.1版本](#1-安装PaddlePaddle1.5.1版本)
+     * [1. 安装PaddlePaddle1.5.1版本](#1-安装PaddlePaddle1-5-1版本)
      * [2. 克隆量化训练所需的代码库](#2-克隆量化训练所需的代码库)
      * [3. 数据准备](#3-数据准备)
      * [4. 压缩脚本介绍](#4-压缩脚本介绍)
   * [二、使用Paddle-Lite运行量化模型推理](#二使用Paddle-Lite运行量化模型推理)
      * [1. 在手机端准备量化模型文件](#1-在手机端准备量化模型文件)
-     * [2. 使用模型优化工具（model_optimize_tool）对量化模型进行优化](#2-使用模型优化工具（model_optimize_tool）对量化模型进行优化)
+     * [2. 使用模型优化工具（model_optimize_tool）对量化模型进行优化](#2-使用模型优化工具（model-optimize-tool）对量化模型进行优化)
      * [3. 使用mobilenetv1_light_api运行优化后的量化模型](#3-使用mobilenetv1_light_api运行优化后的量化模型)
 
 <!-- Added by: , at: Thu Aug 29 16:00:45 CST 2019 -->

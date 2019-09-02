@@ -7,7 +7,7 @@
      * [4. 压缩脚本介绍](#4-压缩脚本介绍)
   * [二、使用Paddle-Lite运行量化模型推理](#二使用Paddle-Lite运行量化模型推理)
      * [1. 在手机端准备量化模型文件](#1-在手机端准备量化模型文件)
-     * [2. 使用模型优化工具对量化模型进行优化](#2-使用模型优化工具（model\_optimize\_tool）对量化模型进行优化)
+     * [2. 使用模型优化工具对量化模型进行优化](#2-使用模型优化工具对量化模型进行优化)
      * [3. 使用mobilenetv1_light_api运行优化后的量化模型](#3-使用mobilenetv1_light_api运行优化后的量化模型)
 
 <!-- Added by: , at: Thu Aug 29 16:00:45 CST 2019 -->
@@ -23,14 +23,14 @@ Paddle-Lite支持加载运行[PaddlePaddle框架](https://github.com/PaddlePaddl
 **用户须知**: 现阶段的量化训练主要针对卷积层（包括二维卷积和Depthwise卷积）以及全连接层进行量化。卷积层和全连接层在PaddlePaddle框架中对应算子包括conv2d、depthwise_conv2d和mul等。量化训练会对conv2d、depthwise_conv2d和mul进行量化操作，且要求它们的输入中必须包括激活和参数两部分。
 
 #### 1. 安装PaddlePaddle版本
-根据操作系统、安装方式、Python版本和CUDA版本，按照[官方说明](https://paddlepaddle.org.cn/start)安装PaddlePaddle1.5.1版本。比如：
+根据操作系统、安装方式、Python版本和CUDA版本，按照[官方说明](https://paddlepaddle.org.cn/start)安装PaddlePaddle1.5.1版本。
 
-Ubuntu 16.04.4 LTS操作系统，CUDA9，cuDNN7，GPU版本安装
+Ubuntu 16.04.4 LTS操作系统，CUDA9，cuDNN7，GPU版本安装:
 ```bash
 pip install paddlepaddle-gpu==1.5.1.post97 -i https://mirrors.aliyun.com/pypi/simple/
 ```
 
-Ubuntu 16.04.4 LTS操作系统，CPU版本安装
+Ubuntu 16.04.4 LTS操作系统，CPU版本安装:
 ```bash
 pip install paddlepaddle==1.5.1 -i https://mirrors.aliyun.com/pypi/simple/
 ```
@@ -215,7 +215,7 @@ adb shell mkdir -p /data/local/tmp/mobilenet_v1_quant
 adb push float/* /data/local/tmp/mobilenet_v1_quant
 ```
 
-#### 2. 使用模型优化工具（model\_optimize\_tool）对量化模型进行优化
+#### 2. 使用模型优化工具对量化模型进行优化
 克隆[PaddlePaddle/Paddle-Lite](https://github.com/PaddlePaddle/Paddle-Lite)到本地（注意执行以下所有命令时均默认Paddle-Lite源码文件夹在当前目录下）。根据[Docker开发环境的配置说明文档](https://github.com/PaddlePaddle/Paddle-Lite/wiki/source_compile#1-docker%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83)准备Paddle-Lite编译环境。若用户按照文档配置docker编译环境，则进入docker容器可看到宿主机端的Paddle-Lite源码文件夹被映射挂载到容器的/Paddle-Lite目录下。在docker容器中执行以下编译命令：
 
 ```bash
@@ -228,7 +228,7 @@ cd /Paddle-Lite
    full_publish
 ```
 
-* 编译完成后退出docker容器，model\_optimize\_tool在宿主机的存放位置为`Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool`。此时，目录结构如下所示：
+* 编译完成后退出docker容器，模型优化工具model\_optimize\_tool在宿主机的存放位置为`Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool`。此时，目录结构如下所示：
 ```bash
 Paddle-Lite/
 |-- build.lite.android.armv8.gcc

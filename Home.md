@@ -41,8 +41,8 @@ Paddle-Lite 框架是 PaddleMobile 新一代架构，重点支持移动端推理
 
 ## 开发者文档
 
-- [开发须知](./for-developer)
-- [版本发布检查清单](./for-developer)
+- [开发基础须知](./for-developer)
+- [架构详解](./architecture-intro)
 
 ## FAQ
 

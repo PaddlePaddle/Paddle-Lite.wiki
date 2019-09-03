@@ -186,7 +186,7 @@ compressor:
 
 #### 5. 执行int8量化训练
 
-修改run.sh，即注释掉`#for distillation`与`# for sensitivity filter pruning`之间的内容并打开`#for quantization`相关的脚本命令（如下所示）。
+修改run.sh，即注释掉`# enable GC strategy`与`# for sensitivity filter pruning`之间的内容并打开`#for quantization`相关的脚本命令（最终量化训练所需执行的命令如下所示）。
 
 ```bash
 # for quantization
@@ -196,7 +196,8 @@ python compress.py \
 --batch_size 64 \
 --model "MobileNet" \
 --pretrained_model ./pretrain/MobileNetV1_pretrained \
---compress_config ./configs/quantization.yaml
+--compress_config ./configs/quantization.yaml \
+--quant_only True
 ```
 最后，运行`sh run.sh`命令开始int8量化训练。
 

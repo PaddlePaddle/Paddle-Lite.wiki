@@ -10,6 +10,7 @@
      * [1. 在手机端准备量化模型文件](#1-在手机端准备量化模型文件)
      * [2. 使用模型优化工具对量化模型进行优化](#2-使用模型优化工具对量化模型进行优化)
      * [3. 使用mobilenetv1_light_api运行优化后的量化模型](#3-使用mobilenetv1_light_api运行优化后的量化模型)
+  * [三、FAQ](#三FAQ)
 
 <!-- Added by: , at: Thu Aug 29 16:00:45 CST 2019 -->
 
@@ -291,4 +292,12 @@ Output[800]: 0.000538
 Output[900]: 0.000969
 ```
 在C++中使用Paddle-Lite API的方法请猛戳[此处](https://github.com/PaddlePaddle/Paddle-Lite/wiki/demos#如何在代码中使用-api)，用户也可参考[mobilenetv1_light_api.cc](https://github.com/PaddlePaddle/Paddle-Lite/blob/develop/lite/demo/cxx/mobile_light/mobilenetv1_light_api.cc)的代码示例。
+
+### 三、FAQ
+* 1
+问题：Compiled with WITH_GPU, but no GPU found in runtime
+问题解答：检查本机是否支持GPU训练，如果不支持请使用CPU训练。如果在docker进行GPU训练，请使用nvidia_docker启动容器。
+* 2
+问题：Inufficient GPU memory to allocation. at [/paddle/paddle/fluid/platform/gpu_info.cc:262]	
+问题解答：正确设置run.sh脚本中`CUDA_VISIBLE_DEVICES`，确保显卡剩余内存大于需要内存。
 

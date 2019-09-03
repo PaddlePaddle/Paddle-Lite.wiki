@@ -5,6 +5,7 @@
      * [2. 克隆量化训练所需的代码库](#2-克隆量化训练所需的代码库)
      * [3. 数据准备](#3-数据准备)
      * [4. 压缩脚本介绍](#4-压缩脚本介绍)
+     * [5. 执行int8量化训练](#5-执行int8量化训练)
   * [二、使用Paddle-Lite运行量化模型推理](#二使用Paddle-Lite运行量化模型推理)
      * [1. 在手机端准备量化模型文件](#1-在手机端准备量化模型文件)
      * [2. 使用模型优化工具对量化模型进行优化](#2-使用模型优化工具对量化模型进行优化)
@@ -166,7 +167,7 @@ compressor:
 - **class:** 量化策略的类名称，目前仅支持`QuantizationStrategy`。
 - **start_epoch:** 在start_epoch开始之前，量化训练策略会往train_program和eval_program插入量化operators和反量化operators。 从start_epoch开始，进入量化训练阶段。
 - **end_epoch:** 在end_epoch结束之后，会保存用户指定格式的模型。注意：end_epoch之后并不会停止量化训练，而是继续训练直到epoch数等于compressor.epoch值为止。举例来说，当start_epoch=0，end_epoch=0，compressor.epoch=2时，量化训练开始于epoch0，结束于epoch1，但保存的模型是epoch0结束时的参数状态。
-- **float_model_save_path:**  保存float数据格式的模型路径，即该路径下的模型参数范围为int8范围但参数数据类型为float32。如果设置为None, 则不存储float格式的模型，默认为None。**注意：Paddle-Lite即使用该目录下的模型进行量化模型推理优化，详见本文第二部分。**
+- **float_model_save_path:**  保存float数据格式的模型路径，即该路径下的模型参数范围为int8范围但参数数据类型为float32。如果设置为None, 则不存储float格式的模型，默认为None。**注意：Paddle-Lite即使用该目录下的模型进行量化模型推理优化，详见本文(#二使用Paddle-Lite运行量化模型推理)。**
 - **int8_model_save_path:** 保存int8数据格式的模型路径，即该路径下的模型参数范围为int8范围且参数数据类型为int8。如果设置为None, 则不存储int8格式的模型，默认为None.
 - **mobile_model_save_path:** 保存兼容paddle-mobile框架的模型路径。如果设置为None, 则不存储paddle-mobile格式的模型，默认为None。目前paddle-mobile已升级为Paddle-Lite。
 - **weight_bits:** 量化weight的bit数，注意偏置(bias)参数不会被量化。

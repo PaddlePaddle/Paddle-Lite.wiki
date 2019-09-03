@@ -186,7 +186,7 @@ compressor:
 
 #### 5. 执行int8量化训练
 
-修改run.sh，即注释掉`# enable GC strategy`与`# for sensitivity filter pruning`之间的内容并打开`#for quantization`相关的脚本命令（最终量化训练所需执行的命令如下所示）。
+修改run.sh，即注释掉`# enable GC strategy`与`# for sensitivity filter pruning`之间的内容并打开`#for quantization`相关的脚本命令（所需打开注释的命令如下所示）。
 
 ```bash
 # for quantization

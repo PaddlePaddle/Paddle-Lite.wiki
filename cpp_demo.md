@@ -26,6 +26,7 @@
     --arm_abi=armv8          \
     --arm_lang=gcc           \
     --android_stl=c++_static \
+    --build_extra=ON \
     full_publish
 ```
 

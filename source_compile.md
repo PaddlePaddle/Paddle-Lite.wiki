@@ -139,7 +139,7 @@ source ~/.bashrc
 
 #### 交叉编译环境要求
 
-- gcc、git、make、curl、unzip
+- gcc、git、make、curl、unzip、java
 - cmake（建议使用3.10或以上版本）
 - 编译Android: Android NDK (建议ndk-r17c)
 - 编译IOS: XCode(Version 10.1)
@@ -163,6 +163,9 @@ cd ~/Library && unzip ~/Documents/android-ndk-r17c-darwin-x86_64.zip
 # 4. Add environment ${NDK_ROOT} to `~/.bash_profile` 
 echo "export NDK_ROOT=~/Library/android-ndk-r17c" >> ~/.bash_profile
 source ~/.bash_profile
+
+# 5. Install Java Environment 
+brew cask install java
 ```
 
 至此，完成 Mac 交叉编译环境的准备。

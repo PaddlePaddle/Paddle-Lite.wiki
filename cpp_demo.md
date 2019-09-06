@@ -204,7 +204,7 @@ void RunModel() {
   // 1. Set CxxConfig
   CxxConfig config;
   config.set_model_dir(FLAGS_model_dir);
-  std::vector<Place> valid_places{Place{TARGET(kARM), PRECISION(kFloat)}};
+  std::vector<Place> valid_places{Place{TARGET(kARM), PRECISION(kFloat)},Place{TARGET(kHost), PRECISION(kFloat)}};
   config.set_preferred_place(Place{TARGET(kARM), PRECISION(kFloat)});
   config.set_valid_places(valid_places);
 

@@ -43,7 +43,7 @@ fluid模型有两种形式，combined形式（权重保存为一个param文件�
     --optimize_out_type=(protobuf|naive_buffer) \
     --optimize_out=<output_optimize_model_dir> \
     --valid_targets=(arm|opencl|x86) \
-    --prefer_int8_kernel=(ture|false)
+    --prefer_int8_kernel=(true|false)
 ```
 
 | 选项         | 说明 |

@@ -174,3 +174,98 @@ Output[900]: 0.000586
   std::move(predictor->GetOutput(0)));
 ```
 
+##CxxConfig案例: OCR_model的运行
+
+1. OCR 模型文件：
+  - 我们提供Pb格式的[ocr_attention_mode](https://paddle-inference-dist.cdn.bcebos.com/ocr_attention.tar.gz)l下载
+  - 也可以从[Paddle/model项目](https://github.com/PaddlePaddle/models/tree/develop/PaddleCV/ocr_recognition)中训练出模型
+
+2. 示例代码：
+```c++
+#include <gflags/gflags.h>
+#include <stdio.h>
+#include <vector>
+#include "paddle_api.h"          // NOLINT
+#include "paddle_use_kernels.h"  // NOLINT
+#include "paddle_use_ops.h"      // NOLINT
+#include "paddle_use_passes.h"   // NOLINT
+using namespace paddle::lite_api;  // NOLINT
+
+DEFINE_string(model_dir, "", "Model dir path.");
+DEFINE_bool(prefer_int8_kernel, false, "Prefer to run model with int8 kernels");
+
+int64_t ShapeProduction(const shape_t& shape) {
+  int64_t res = 1;
+  for (auto i : shape) res *= i;
+  return res;
+}
+
+void RunModel() {
+  // 1. Set CxxConfig
+  CxxConfig config;
+  config.set_model_dir(FLAGS_model_dir);
+  std::vector<Place> valid_places{Place{TARGET(kARM), PRECISION(kFloat)}};
+  config.set_preferred_place(Place{TARGET(kARM), PRECISION(kFloat)});
+  config.set_valid_places(valid_places);
+
+  // 2. Create PaddlePredictor by CxxConfig
+  std::shared_ptr<PaddlePredictor> predictor =
+      CreatePaddlePredictor<CxxConfig>(config);
+
+  // 3. Prepare input data
+  //input 0
+  std::unique_ptr<Tensor> input_tensor(std::move(predictor->GetInput(0)));
+  input_tensor->Resize(shape_t({1,1,48,512}));
+  auto* data = input_tensor->mutable_data<float>();
+  for(int i = 0; i < ShapeProduction(input_tensor->shape()); ++i){
+      data[i] = 1;
+  }
+  //input1
+  std::unique_ptr<Tensor> init_ids(std::move(predictor->GetInput(1)));
+  init_ids->Resize(shape_t({1,1}));
+  auto* data_ids = init_ids->mutable_data<float>();
+  for(int i = 0; i < ShapeProduction(init_ids->shape()); ++i){
+      data_ids[i] = 0;
+  }
+  lod_t lod_i{{0,1},{0,1}};
+  init_ids->SetLoD(lod_i);
+  //input2
+  std::unique_ptr<Tensor> init_scores(std::move(predictor->GetInput(2)));
+  init_scores->Resize(shape_t({1,1}));
+  auto* data_scores = init_scores->mutable_data<float>();
+  for(int i = 0; i < ShapeProduction(init_scores->shape()); ++i){
+      data_scores[i] = 0;
+  }
+  lod_t lod_s{{0,1},{0,1}};
+  init_scores->SetLoD(lod_s);
+
+
+  // 4. Run predictor
+  predictor->Run();
+
+  // 5. Get output 
+  std::unique_ptr<const Tensor> output_tensor(
+      std::move(predictor->GetOutput(0)));
+  for (int i = 0; i < ShapeProduction(output_tensor->shape()); i ++) {
+    printf("Output[%d]: %f\n", i, output_tensor->data<float>()[i]);
+  }
+}
+
+int main(int argc, char** argv) {
+  google::ParseCommandLineFlags(&argc, &argv, true);
+  RunModel();
+  return 0;
+}
+```
+3. 运行方法：
+参考以上代码编译出可执行文件`OCR_DEMO`，模型文件夹为`ocr_attention`。手机以USB调试、文件传输模式连接电脑
+在终端中输入以下命令执行OCR model测试：
+```
+#OCR_DEMO为编译出的可执行文件名称，ocr_attention为ocr_attention模型的文件夹名称
+adb push OCR_DEMO data/local/tmp
+adb push ocr_attention data/local/tmp
+adb shell 'cd data/local/tmp && ./OCR_DEMO --model_dir=./OCR_DEMO'
+```
+4. 运行结果
+
+<img src='https://user-images.githubusercontent.com/45189361/64398400-46531580-d097-11e9-9f1c-5aba1dfbc24f.png' align='left' width="150" height="200"/>

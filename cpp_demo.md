@@ -174,7 +174,7 @@ Output[900]: 0.000586
   std::move(predictor->GetOutput(0)));
 ```
 
-##CxxConfig案例: OCR_model的运行
+## CxxConfig案例: OCR_model的运行
 
 1. OCR 模型文件：
   - 我们提供Pb格式的[ocr_attention_mode](https://paddle-inference-dist.cdn.bcebos.com/ocr_attention.tar.gz)l下载

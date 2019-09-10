@@ -230,7 +230,7 @@ ios tiny publish支持的编译选项：
 ```shell
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```
-##### ARMLinux
+##### ARMLinux(目前只支持Docker编译)
 ```shell
 ./lite/tools/build.sh \
   --arm_os=armlinux \
@@ -252,7 +252,7 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
   --android_stl=c++_static \
   full_publish
 ```
-##### ARMLinux
+##### ARMLinux(目前只支持Docker编译)
 ```shell
 ./lite/tools/build.sh \
   --arm_os=armlinux \

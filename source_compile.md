@@ -234,7 +234,7 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```shell
 ./lite/tools/build.sh \
   --arm_os=armlinux \
-  --arm_abi=armv7hf \
+  --arm_abi=armv7 \
   --arm_lang=gcc \
   tiny_publish
 ```

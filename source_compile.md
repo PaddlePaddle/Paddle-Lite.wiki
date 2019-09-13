@@ -94,14 +94,20 @@ docker rm <container-name>
 
 ### 2、Linux 开发环境
 
-#### 交叉编译环境要求
+#### Android
+
+适用于基于ARMv8和ARMv7架构CPU的各种安卓设备，目前只支持Host端交叉编译，编译完成后可通过adb将目标程序推送至安卓设备上运行。
+
+##### Host端交叉编译
+
+###### 编译环境要求
 
 - gcc、g++、git、make、wget、python、adb
 - Java environment
 - cmake（建议使用3.10或以上版本）
 - Android NDK (建议ndk-r17c)
 
-#### 具体步骤
+###### 具体步骤
 
 安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
 
@@ -132,6 +138,64 @@ cd /opt && unzip /tmp/android-ndk-r17c-linux-x86_64.zip
 echo "export NDK_ROOT=/opt/android-ndk-r17c" >> ~/.bashrc
 source ~/.bashrc
 ```
+
+#### ARM Linux
+
+适用于基于ARMv8和ARMv7架构CPU的各种开发板，例如RK3399，树莓派等，目前支持Host端交叉编译和Target端本地编译两种方式，对于Host端交叉编译方式，在完成目标程序编译后，可通过scp方式将程序拷贝到Target端（即开发板）运行。
+
+##### Host端交叉编译
+
+###### 编译环境要求
+
+- gcc、g++、git、make、wget、python、scp
+- cmake（建议使用3.10或以上版本）
+
+###### 具体步骤
+
+安装软件部分以 Ubuntu 为例，其他 Linux 发行版类似。
+
+```shell
+# 1. Install basic software
+apt update
+apt-get install -y --no-install-recommends \
+  gcc g++ git make wget python unzip
+
+# 2. Install cmake 3.10 or above
+wget -c https://mms-res.cdn.bcebos.com/cmake-3.10.3-Linux-x86_64.tar.gz && \
+    tar xzf cmake-3.10.3-Linux-x86_64.tar.gz && \
+    mv cmake-3.10.3-Linux-x86_64 /opt/cmake-3.10 && \  
+    ln -s /opt/cmake-3.10/bin/cmake /usr/bin/cmake && \
+    ln -s /opt/cmake-3.10/bin/ccmake /usr/bin/ccmake
+
+```
+
+##### Target端本地编译（直接在RK3399或树莓派上编译）
+
+###### 编译环境要求
+
+- gcc、g++、git、make、wget、python
+- cmake（建议使用3.10或以上版本）
+
+###### 具体步骤
+
+安装软件部分以Ubuntu为例，其他Linux发行版本类似
+
+```shell
+# 1. Install basic software
+apt update
+apt-get install -y --no-install-recomends \
+  gcc g++ make wget python unzip
+
+# 2. install cmake 3.10 or above
+wget https://www.cmake.org/files/v3.10/cmake-3.10.3.tar.gz
+tar xzf cmake-3.10.3.tar.gz
+cd cmake-3.10.3
+./configure
+make
+sudo make install
+```
+之后可通过cmake --version查看cmake是否安装成功
+
 
 至此，完成 Linux 交叉编译环境的准备。
 
@@ -230,14 +294,15 @@ ios tiny publish支持的编译选项：
 ```shell
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```
-##### ARMLinux(目前只支持Docker编译)
+##### ARMLinux
 ```shell
 ./lite/tools/build.sh \
   --arm_os=armlinux \
-  --arm_abi=armv7hf \
+  --arm_abi=armv8 \
   --arm_lang=gcc \
   tiny_publish
 ```
+* `--arm_abi`: 树莓派3b使用armv7hf，RK3399使用armv8
 
 #### 编译`full publish`动态库（**Mac OS下不支持**）
 
@@ -252,14 +317,15 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
   --android_stl=c++_static \
   full_publish
 ```
-##### ARMLinux(目前只支持Docker编译)
+##### ARMLinux
 ```shell
 ./lite/tools/build.sh \
   --arm_os=armlinux \
-  --arm_abi=armv7hf \
+  --arm_abi=armv8 \
   --arm_lang=gcc \
   full_publish
 ```
+* `--arm_abi`: 树莓派3b使用armv7hf，RK3399使用armv8
 
 编译最终产物位于 `build.lite.xxx.xxx.xxx` 下的 `inference_lite_lib.xxx.xxx` ，如 Android 下 ARMv7 的产物位于
 ![](https://user-images.githubusercontent.com/328693/63631174-5c53e580-c656-11e9-8726-d8cf7500a7f2.png)

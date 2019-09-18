@@ -1,3 +1,6 @@
+**文档即将切换到 [https://paddlepaddle.github.io/Paddle-Lite/](https://paddlepaddle.github.io/Paddle-Lite/)**
+
+
 # Paddle Lite 文档
 ## 总体概述
 

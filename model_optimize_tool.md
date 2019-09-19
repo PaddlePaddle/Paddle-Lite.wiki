@@ -21,9 +21,9 @@ chmod 777 model_optimize_tool
 
 3、使用cmake构建目标，执行如下命令编译model_optimize_tool
 ```bash
-./lite/tools/build.sh --arm_os=android --arm_abi=armv8 --arm_lang=gcc --android_stl=c++_static full_publish
+./lite/tools/build.sh build_optimize_tool 
 ```
-4、编译完成，优化工具在```Paddle-Lite/build.lite.android.armv8.gcc/lite/api/model_optimize_tool```
+4、编译完成，优化工具在```Paddle-Lite/build.model_optimize_tool/lite/api/model_optimize_tool```
 
 ## 使用方法
 
@@ -31,9 +31,7 @@ chmod 777 model_optimize_tool
 
 fluid模型有两种形式，combined形式（权重保存为一个param文件）和非combined形式（权重保存为一个一个单独的文件），model_optimize_tool支持对这两种形式的fluid模型进行直接优化。
 
-2、将model_optimize_tool和需要优化的模型文件push到手机端
-
-3、使用model_optimize_tool对模型进行优化
+2、使用model_optimize_tool对模型进行优化
 
 ```shell
 ./model_optimize_tool \

@@ -31,7 +31,7 @@ chmod 777 model_optimize_tool
 
 fluid模型有两种形式，combined形式（权重保存为一个param文件）和非combined形式（权重保存为一个一个单独的文件），model_optimize_tool支持对这两种形式的fluid模型进行直接优化。
 
-2、使用model_optimize_tool对模型进行优化(在PC端执行)
+2、使用model_optimize_tool对模型进行优化(在电脑上执行)
 
 ```shell
 ./model_optimize_tool \

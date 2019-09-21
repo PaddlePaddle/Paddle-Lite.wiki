@@ -17,9 +17,9 @@ chmod 777 model_optimize_tool
 
 1、参照 [编译安装](./source_compile) 进行环境配置和编译
 
-2、进入docker中PaddleLite根目录，```git checkout develop```切换到develop分支
+2、进入docker中PaddleLite根目录，```git checkout [release tag]```切换到release分支
 
-3、使用cmake构建目标，执行如下命令编译model_optimize_tool
+3、执行如下命令编译model_optimize_tool
 ```bash
 ./lite/tools/build.sh build_optimize_tool 
 ```
@@ -31,7 +31,7 @@ chmod 777 model_optimize_tool
 
 fluid模型有两种形式，combined形式（权重保存为一个param文件）和非combined形式（权重保存为一个一个单独的文件），model_optimize_tool支持对这两种形式的fluid模型进行直接优化。
 
-2、使用model_optimize_tool对模型进行优化(在电脑上执行)
+2、使用model_optimize_tool对模型进行优化(在电脑端执行)
 
 ```shell
 ./model_optimize_tool \

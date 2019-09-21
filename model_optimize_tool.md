@@ -4,7 +4,7 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 
 ## 准备model_optimize_tool
 
-可以选择下载或者手动编译model_optimize_tool可执行文件。
+可以选择下载或者手动编译model_optimize_tool模型优化工具。
 
 ### 下载model_optimize_tool
 

@@ -1,4 +1,8 @@
-**文档即将切换到 [https://paddlepaddle.github.io/Paddle-Lite/](https://paddlepaddle.github.io/Paddle-Lite/)**
+**文档已经切换到 [https://paddlepaddle.github.io/Paddle-Lite/](https://paddlepaddle.github.io/Paddle-Lite/)**
+
+
+
+**以下为旧版本内容**
 
 
 # Paddle Lite 文档

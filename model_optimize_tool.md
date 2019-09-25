@@ -8,9 +8,15 @@ Lite架构在预测过程中表现出来的高性能得益于其丰富的优化�
 
 ### 下载model_optimize_tool
 
-```sh
-wget https://paddle-inference-dist.bj.bcebos.com/PaddleLite/model_optimize_tool
-chmod 777 model_optimize_tool
+从 [Paddle-Lite Release](https://github.com/PaddlePaddle/Paddle-Lite/releases/)官网下载最新版本的`model_optimize_tool`
+
+![mode_optimize_tool](https://user-images.githubusercontent.com/45189361/65481346-8d2e7100-dec7-11e9-848b-b237a2f4a3ff.png)
+
+注意：运行前需解压model_optimize_tool并添加可执行权限 
+
+```
+gunzip ./model_optimize_tool.gz
+chmod +x model_optimize_tool
 ```
 
 ### 编译model_optimize_tool

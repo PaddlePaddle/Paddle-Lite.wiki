@@ -194,7 +194,7 @@ apt-get install -y --no-install-recomends \
 
 # 2. install cmake 3.10 or above
 wget https://www.cmake.org/files/v3.10/cmake-3.10.3.tar.gz
-tar xzf cmake-3.10.3.tar.gz
+tar -zxvf cmake-3.10.3.tar.gz
 cd cmake-3.10.3
 ./configure
 make

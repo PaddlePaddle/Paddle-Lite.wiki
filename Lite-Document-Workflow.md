@@ -12,7 +12,7 @@
 1. 截图，在图上相应位置加问题描述问题或者建议
 2. 建issue，并设置
    - title: `[dev]` 开头
-   - label: develop, doc
+   - label: `develop`, `doc`
    - milestone: 下个版本对应 milestone
 3. 将 issue 链接发到 `[Lite/文档专项]` 群里
 4. 相关同学可以讨论并 assign 出去

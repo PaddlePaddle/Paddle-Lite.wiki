@@ -14,6 +14,7 @@
    - title: `[dev]` 开头
    - label: `develop`, `doc`
    - milestone: 下个版本对应 milestone
+   - project: `v2.x` (暂时）
 3. 将 issue 链接发到 `[Lite/文档专项]` 群里
 4. 相关同学可以讨论并 assign 出去
 

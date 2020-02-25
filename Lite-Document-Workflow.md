@@ -21,3 +21,8 @@
 比如
 
 https://github.com/PaddlePaddle/Paddle-Lite/issues/2999
+
+## 修复文档
+修复文档同样采用 Pull Request 的方式，在 PR 对应的描述里，需要引用修复的目标 Issue 的url。
+
+PR 首先merge 进 `develop` 分支，如果该修复适用于之前多个版本，可以 cherry-pick 进对应的发布分支（比如 `release/v2.3`）。
